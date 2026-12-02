@@ -460,3 +460,99 @@ footer small {
         flex-wrap: wrap;
     }
 }
+
+/* SHOP PAGE */
+
+.shop-hero {
+    background: var(--black);
+    color: var(--cream);
+    padding: 110px 8%;
+}
+
+.shop-hero .eyebrow {
+    color: #aaa79f;
+}
+
+.shop-hero h1 {
+    font-size: clamp(55px, 9vw, 110px);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -6px;
+    margin: 35px 0;
+}
+
+.shop-hero h1 em {
+    font-family: 'Playfair Display', serif;
+}
+
+.shop-hero > p:last-child {
+    color: #aaa79f;
+    font-size: 14px;
+}
+
+.shop-section {
+    padding: 100px 8%;
+}
+
+.shop-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 45px;
+}
+
+.shop-heading h2 {
+    font-size: 43px;
+    margin-top: 10px;
+}
+
+.shop-heading > p {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--grey);
+}
+
+.product-card strong {
+    display: block;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.shop-banner {
+    background: #dedbd2;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.shop-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 9vw, 100px);
+    font-weight: 500;
+    line-height: 1;
+    margin: 30px 0;
+}
+
+.shop-banner a {
+    display: inline-block;
+    padding: 16px 25px;
+    border: 1px solid var(--black);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.shop-banner a:hover {
+    background: var(--black);
+    color: var(--cream);
+}
+
+@media(max-width: 600px) {
+    .shop-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .shop-section {
+        padding: 75px 6%;
+    }
+}
