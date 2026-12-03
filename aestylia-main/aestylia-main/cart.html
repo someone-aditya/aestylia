@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Review your selected AESTYLIA DROP 001 pieces in your shopping bag.">
+    <title>Your Bag | AESTYLIA</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<div class="announcement-bar" data-announcement>
+    DROP 001 — THE FIRST EDIT · CONCEPT PREVIEW
+</div>
+
+<header class="site-header">
+    <div class="navbar">
+        <a href="index.html" class="logo" aria-label="AESTYLIA Home"><img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark" width="139" height="20"></a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="index.html">HOME</a>
+            <a href="shop.html">SHOP</a>
+            <a href="about.html">OUR STORY</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="cart.html" class="bag-link" aria-current="page" aria-label="Shopping bag">
+                BAG (<span id="bag-count" data-bag-count>0</span>)
+            </a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <span class="nav-toggle-lines" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile navigation">
+    <div>
+        <div class="drawer-top">
+            <a href="index.html" class="logo" aria-label="AESTYLIA Home"><img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark" width="139" height="20"></a>
+            <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">×</button>
+        </div>
+        <nav class="drawer-nav" aria-label="Mobile menu links">
+            <a href="index.html">Home <span>↗</span></a>
+            <a href="shop.html">Shop <span>↗</span></a>
+            <a href="about.html">Our Story <span>↗</span></a>
+            <a href="contact.html">Contact <span>↗</span></a>
+            <a href="cart.html" aria-current="page">Bag (<span data-bag-count>0</span>) <span>↗</span></a>
+        </nav>
+    </div>
+    <div class="drawer-footer">
+        <p>STYLE BEYOND THE ORDINARY.</p>
+    </div>
+</aside>
+
+<main id="main-content" class="cart-page">
+    <div class="container">
+
+        <div class="cart-heading">
+            <p class="eyebrow">AESTYLIA / YOUR SELECTION</p>
+            <h1>YOUR <em>BAG.</em></h1>
+        </div>
+
+        <div class="cart-layout">
+            <section class="cart-items" aria-label="Bag items">
+                <div id="cart-products"></div>
+                <a href="shop.html" class="text-link continue-shopping">← CONTINUE SHOPPING</a>
+            </section>
+
+            <aside class="cart-summary" aria-label="Order summary">
+                <p class="eyebrow">ORDER SUMMARY</p>
+                <h2>SUMMARY</h2>
+
+                <div class="summary-line">
+                    <span>Items</span>
+                    <span id="summary-items-count">0 items</span>
+                </div>
+
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">₹0</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Shipping</span>
+                    <span>Not yet configured</span>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <strong id="total">₹0</strong>
+                </div>
+
+                <button type="button" class="btn btn-primary checkout-button" id="checkout-button">
+                    CHECKOUT — COMING SOON
+                </button>
+
+                <p class="checkout-feedback" id="checkout-feedback" hidden role="status"></p>
+
+                <p class="checkout-note">
+                    Online ordering, shipping calculation, and payments are not connected yet. This bag previews your AESTYLIA selection locally in your browser.
+                </p>
+            </aside>
+        </div>
+
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <a href="index.html" class="logo" aria-label="AESTYLIA Home"><img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark logo-wordmark--footer" width="153" height="22"></a>
+                <p class="footer-brand-tagline">STYLE BEYOND THE ORDINARY.</p>
+                <p class="footer-brand-copy">
+                    Contemporary fashion and streetwear shaped around individuality, simplicity, and personal expression.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>SHOP</h3>
+                <ul>
+                    <li><a href="shop.html">All Products</a></li>
+                    <li><a href="shop.html?category=essentials">Essentials</a></li>
+                    <li><a href="shop.html?category=graphic">Graphic Collection</a></li>
+                    <li><a href="shop.html?category=streetwear">Streetwear</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>BRAND</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>SUPPORT &amp; SOCIAL</h3>
+                <ul>
+                    <li><a href="cart.html">Shopping Bag</a></li>
+                    <li><a href="product.html?id=core#size-guide">Size Guide</a></li>
+                    <li><a href="contact.html">Inquiries (Preview)</a></li>
+                    <li><span class="footer-placeholder">Social channels — Coming soon</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 AESTYLIA. ALL RIGHTS RESERVED.</span>
+            <span>DROP 001 — CONCEPT STOREFRONT PREVIEW</span>
+        </div>
+    </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

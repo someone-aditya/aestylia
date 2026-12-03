@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="AESTYLIA AE monogram pattern">
+  <g fill="#77756E" fill-opacity="0.11">
+    <!-- Top-left subtle AE -->
+    <g transform="translate(22, 22) scale(0.5)">
+      <path fill-rule="evenodd" d="M11,48 L19.8,16 L23.8,16 L32.6,48 L28.4,48 L25.6,37.8 L18.0,37.8 L15.2,48 Z M19.0,34.4 L24.6,34.4 L21.8,23.2 Z"/>
+      <path d="M36.5,16 H53 V19.6 H40.5 V30.1 H50.8 V33.6 H40.5 V44.4 H53.4 V48 H36.5 Z"/>
+    </g>
+    <!-- Offset center subtle AE -->
+    <g transform="translate(102, 102) scale(0.5)">
+      <path fill-rule="evenodd" d="M11,48 L19.8,16 L23.8,16 L32.6,48 L28.4,48 L25.6,37.8 L18.0,37.8 L15.2,48 Z M19.0,34.4 L24.6,34.4 L21.8,23.2 Z"/>
+      <path d="M36.5,16 H53 V19.6 H40.5 V30.1 H50.8 V33.6 H40.5 V44.4 H53.4 V48 H36.5 Z"/>
+    </g>
+    <!-- Subtle architectural registration crosshairs -->
+    <rect x="78" y="79" width="4" height="1"/>
+    <rect x="79.5" y="77.5" width="1" height="4"/>
+    <rect x="0" y="159" width="3" height="1"/>
+    <rect x="159" y="0" width="1" height="3"/>
+  </g>
+</svg>
