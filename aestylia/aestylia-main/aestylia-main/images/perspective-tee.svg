@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Perspective Tee concept garment mockup">
+  <defs>
+    <radialGradient id="perspBg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#292927"/>
+      <stop offset="100%" stop-color="#171715"/>
+    </radialGradient>
+    <filter id="lightGarmentShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#perspBg)"/>
+
+  <!-- Editorial studio registration marks -->
+  <g stroke="#F0EEE8" stroke-opacity="0.18" stroke-width="1">
+    <line x1="36" y1="36" x2="54" y2="36"/>
+    <line x1="36" y1="36" x2="36" y2="54"/>
+    <line x1="564" y1="36" x2="546" y2="36"/>
+    <line x1="564" y1="36" x2="564" y2="54"/>
+    <line x1="36" y1="764" x2="54" y2="764"/>
+    <line x1="36" y1="764" x2="36" y2="746"/>
+    <line x1="564" y1="764" x2="546" y2="764"/>
+    <line x1="564" y1="764" x2="564" y2="746"/>
+  </g>
+
+  <text x="552" y="64" text-anchor="end" fill="#B5B1A7" font-family="'DM Sans', Arial, sans-serif" font-size="11" letter-spacing="2.5">CONCEPT MOCKUP</text>
+
+  <!-- Garment Flat-Lay: Cream Graphic Tee -->
+  <g filter="url(#lightGarmentShadow)">
+    <!-- Back inner collar -->
+    <path d="M242,174 Q300,204 358,174 L350,192 Q300,218 250,192 Z" fill="#D5D0C4"/>
+    <!-- Main tee body & sleeves -->
+    <path d="M242,174
+             L180,194
+             L96,266
+             L144,334
+             L194,294
+             L194,618
+             Q300,624 406,618
+             L406,294
+             L456,334
+             L504,266
+             L420,194
+             L358,174
+             Q300,214 242,174 Z"
+          fill="#F0EEE8" stroke="#DEDBD2" stroke-width="1.5"/>
+
+    <!-- Woven neck label (tucked at back collar) -->
+    <rect x="282" y="182" width="36" height="13" fill="#11110F"/>
+    <text x="300" y="191" text-anchor="middle" fill="#F0EEE8" font-family="'DM Sans', Arial, sans-serif" font-size="6" font-weight="700" letter-spacing="1">AESTYLIA</text>
+
+    <!-- Ribbed crew collar -->
+    <path d="M242,174 Q300,216 358,174 Q353,186 346,192 Q300,224 254,192 Q247,186 242,174 Z"
+          fill="#E5E1D8" stroke="#D2CEC3" stroke-width="1"/>
+
+    <!-- Seam lines -->
+    <path d="M194,294 Q198,240 180,194 M406,294 Q402,240 420,194" fill="none" stroke="#D7D3C9" stroke-width="1" stroke-dasharray="3 3"/>
+    <path d="M104,274 L149,329 M496,274 L451,329" stroke="#D7D3C9" stroke-width="1" stroke-dasharray="2 3"/>
+    <path d="M196,604 Q300,610 404,604" fill="none" stroke="#D7D3C9" stroke-width="1" stroke-dasharray="2 3"/>
+
+    <!-- Editorial Graphic Print -->
+    <rect x="242" y="286" width="116" height="146" fill="none" stroke="#11110F" stroke-opacity="0.24" stroke-width="1"/>
+    <text x="300" y="368" text-anchor="middle" fill="#11110F" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="74">A.</text>
+    <text x="300" y="400" text-anchor="middle" fill="#11110F" font-family="'DM Sans', Arial, sans-serif" font-size="8" font-weight="600" letter-spacing="2.6">PERSPECTIVE</text>
+    <text x="300" y="416" text-anchor="middle" fill="#77756E" font-family="'DM Sans', Arial, sans-serif" font-size="6.5" letter-spacing="2">BEYOND ORDINARY</text>
+  </g>
+
+  <text x="300" y="742" text-anchor="middle" fill="#B5B1A7" font-family="'DM Sans', Arial, sans-serif" font-size="11" letter-spacing="3">AESTYLIA® — DROP 001</text>
+</svg>

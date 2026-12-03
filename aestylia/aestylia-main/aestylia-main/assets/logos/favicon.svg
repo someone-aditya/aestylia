@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AESTYLIA">
+  <rect width="64" height="64" fill="#11110F"/>
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#F0EEE8" stroke-opacity="0.22" stroke-width="1"/>
+  <g fill="#F0EEE8">
+    <!-- Crisp AE monogram scaled for small browser tabs -->
+    <path fill-rule="evenodd" d="M11,48 L19.8,16 L23.8,16 L32.6,48 L28.4,48 L25.6,37.8 L18.0,37.8 L15.2,48 Z M19.0,34.4 L24.6,34.4 L21.8,23.2 Z"/>
+    <path d="M36.5,16 H53 V19.6 H40.5 V30.1 H50.8 V33.6 H40.5 V44.4 H53.4 V48 H36.5 Z"/>
+  </g>
+</svg>

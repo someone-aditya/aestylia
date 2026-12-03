@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" role="img" aria-label="AESTYLIA — Style Beyond the Ordinary">
+  <rect x="1" y="1" width="418" height="138" fill="none" stroke="#11110F" stroke-opacity="0.16" stroke-width="1"/>
+  <rect x="7" y="7" width="406" height="126" fill="none" stroke="#11110F" stroke-opacity="0.08" stroke-width="1"/>
+
+  <!-- AE Monogram -->
+  <g transform="translate(182, 16) scale(0.88)" fill="#11110F">
+    <path fill-rule="evenodd" d="M11,48 L19.8,16 L23.8,16 L32.6,48 L28.4,48 L25.6,37.8 L18.0,37.8 L15.2,48 Z M19.0,34.4 L24.6,34.4 L21.8,23.2 Z"/>
+    <path d="M36.5,16 H53 V19.6 H40.5 V30.1 H50.8 V33.6 H40.5 V44.4 H53.4 V48 H36.5 Z"/>
+  </g>
+
+  <line x1="64" y1="74" x2="356" y2="74" stroke="#11110F" stroke-opacity="0.18" stroke-width="1"/>
+
+  <text x="210" y="99" text-anchor="middle" fill="#11110F" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="4.2">STYLE BEYOND THE ORDINARY</text>
+  <text x="210" y="118" text-anchor="middle" fill="#77756E" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="500" letter-spacing="3.2">AESTYLIA® · DROP 001</text>
+</svg>
