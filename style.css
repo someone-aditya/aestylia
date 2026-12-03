@@ -556,3 +556,134 @@ footer small {
         padding: 75px 6%;
     }
 }
+
+/* PRODUCT PAGE */
+
+.product-page {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 8%;
+    padding: 75px 8%;
+    align-items: center;
+}
+
+.product-visual {
+    min-height: 570px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 35px;
+}
+
+.product-visual > p,
+.product-visual > small {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+#product-art {
+    font-size: clamp(100px, 15vw, 190px);
+    font-family: 'Playfair Display', serif;
+}
+
+.product-details h1 {
+    font-size: clamp(30px, 4vw, 48px);
+    margin: 20px 0 12px;
+    letter-spacing: -2px;
+}
+
+.product-price {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.product-description {
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 400px;
+}
+
+.product-option {
+    margin-top: 40px;
+}
+
+.product-option > p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.size-options {
+    display: flex;
+    gap: 10px;
+}
+
+.size-button {
+    width: 48px;
+    height: 45px;
+    border: 1px solid #c9c6bd;
+    background: transparent;
+    cursor: pointer;
+}
+
+.size-button.selected {
+    background: var(--black);
+    color: var(--cream);
+    border-color: var(--black);
+}
+
+.add-to-bag {
+    width: 100%;
+    padding: 19px;
+    margin-top: 30px;
+    background: var(--black);
+    color: var(--cream);
+    border: 1px solid var(--black);
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.add-to-bag:hover {
+    background: transparent;
+    color: var(--black);
+}
+
+.product-message {
+    font-size: 12px;
+    margin-top: 14px;
+    color: var(--grey);
+}
+
+.product-info {
+    border-top: 1px solid #d8d5cc;
+    margin-top: 35px;
+    padding-top: 20px;
+}
+
+.product-info p {
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin: 13px 0;
+}
+
+.back-to-shop {
+    display: inline-block;
+    margin-top: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 750px) {
+    .product-page {
+        grid-template-columns: 1fr;
+        padding: 35px 6%;
+        gap: 40px;
+    }
+
+    .product-visual {
+        min-height: 400px;
+    }
+}
