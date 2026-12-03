@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="AESTYLIA AE Monogram">
+  <g fill="#11110F">
+    <!-- Architectural A -->
+    <path fill-rule="evenodd" d="M18,92 L35.5,28 L42.5,28 L60,92 L52.5,92 L47.2,72 L30.8,72 L25.5,92 Z M32.6,65.5 L45.4,65.5 L39,41 Z"/>
+    <!-- Architectural E -->
+    <path d="M68,28 H101 V34.8 H75.6 V56.2 H96.5 V62.8 H75.6 V85.2 H102 V92 H68 Z"/>
+    <!-- Subtle editorial crossbar rule -->
+    <rect x="18" y="102" width="84" height="1.5" opacity="0.28"/>
+  </g>
+</svg>

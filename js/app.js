@@ -83,12 +83,21 @@
         }, 0);
     }
 
+    var lastBagCount = null;
+
     function updateBagBadges(bag) {
         var count = getBagCount(bag);
-        var badges = document.querySelectorAll("[data-bag-count], #bag-count");
-        badges.forEach(function (el) {
+        document.querySelectorAll("[data-bag-count], #bag-count").forEach(function (el) {
             el.textContent = String(count);
         });
+        if (lastBagCount !== null && count !== lastBagCount) {
+            document.querySelectorAll(".bag-link").forEach(function (el) {
+                el.classList.remove("is-pulsed");
+                void el.offsetWidth;
+                el.classList.add("is-pulsed");
+            });
+        }
+        lastBagCount = count;
     }
 
     function addItemToBag(productId, size) {
@@ -117,37 +126,18 @@
         }
 
         saveBag(bag);
+        showToast("ADDED TO YOUR BAG", product.name + " — SIZE " + size);
         return true;
     }
 
     /* ----------------------------------------------------------
-       ANNOUNCEMENT BAR & HEADER SCROLL / MOBILE DRAWER
+       MOBILE DRAWER
     ---------------------------------------------------------- */
-    function initAnnouncement() {
-        var bar = document.querySelector("[data-announcement]");
-        if (bar && config.announcement) {
-            bar.textContent = config.announcement;
-        }
-    }
-
     function initNavbar() {
-        var header = document.querySelector(".site-header");
         var toggle = document.getElementById("nav-toggle");
         var drawer = document.getElementById("mobile-drawer");
         var closeBtn = document.getElementById("drawer-close");
         var backdrop = document.getElementById("drawer-backdrop");
-
-        if (header) {
-            var onScroll = function () {
-                if (window.scrollY > 12) {
-                    header.classList.add("is-scrolled");
-                } else {
-                    header.classList.remove("is-scrolled");
-                }
-            };
-            window.addEventListener("scroll", onScroll, { passive: true });
-            onScroll();
-        }
 
         if (!toggle || !drawer) return;
 
@@ -202,9 +192,10 @@
     /* ----------------------------------------------------------
        PRODUCT CARD HTML TEMPLATE
     ---------------------------------------------------------- */
-    function renderProductCardHTML(product) {
+    function renderProductCardHTML(product, index) {
+        var delay = (typeof index === "number" ? (index % 3) * 0.07 : 0).toFixed(2);
         return (
-            '<article class="product-card reveal is-visible">' +
+            '<article class="product-card card-enter" style="animation-delay:' + delay + 's">' +
             '  <a href="product.html?id=' + encodeURIComponent(product.id) + '" class="product-card-link">' +
             '    <div class="product-media">' +
             '      <span class="product-tag">' + product.index + " / " + product.categoryLabel + "</span>" +
@@ -219,6 +210,10 @@
             '      <p class="product-card-category">' + product.collectionLabel + "</p>" +
             "    </div>" +
             "  </a>" +
+            '  <div class="product-card-actions">' +
+            '    <button type="button" class="card-action-btn is-accent" data-quick-id="' + product.id + '">ADD TO BAG</button>' +
+            '    <button type="button" class="card-action-btn" data-quick-id="' + product.id + '">QUICK VIEW</button>' +
+            "  </div>" +
             "</article>"
         );
     }
@@ -648,7 +643,277 @@
         }, { threshold: 0.02, rootMargin: "0px 0px 80px 0px" });
 
         nodes.forEach(function (el) {
+            var delay = parseFloat(el.getAttribute("data-reveal-delay") || "");
+            if (!isNaN(delay) && delay > 0) {
+                el.style.transitionDelay = delay + "s";
+            }
             observer.observe(el);
+        });
+    }
+
+    /* ----------------------------------------------------------
+       TOAST NOTIFICATIONS
+    ---------------------------------------------------------- */
+    function showToast(title, message) {
+        var stack = document.getElementById("toast-stack");
+        if (!stack) return;
+
+        var toast = document.createElement("div");
+        toast.className = "toast";
+
+        var copy = document.createElement("div");
+        copy.className = "toast-copy";
+
+        var titleEl = document.createElement("p");
+        titleEl.className = "toast-title";
+        titleEl.textContent = title;
+
+        var msgEl = document.createElement("p");
+        msgEl.className = "toast-msg";
+        msgEl.textContent = message;
+
+        copy.appendChild(titleEl);
+        copy.appendChild(msgEl);
+        toast.appendChild(copy);
+
+        var closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "toast-close";
+        closeBtn.setAttribute("aria-label", "Close notification");
+        closeBtn.textContent = "×";
+        toast.appendChild(closeBtn);
+
+        stack.appendChild(toast);
+
+        var timer = setTimeout(dismiss, 3800);
+
+        function dismiss() {
+            clearTimeout(timer);
+            toast.classList.add("is-leaving");
+            setTimeout(function () {
+                toast.remove();
+            }, 320);
+        }
+
+        closeBtn.addEventListener("click", dismiss);
+    }
+
+    /* ----------------------------------------------------------
+       SCROLL UI (HEADER STATE, PROGRESS BAR, BACK TO TOP)
+    ---------------------------------------------------------- */
+    function initScrollUI() {
+        var header = document.querySelector(".site-header");
+        var progressBar = document.getElementById("scroll-progress-bar");
+        var backToTop = document.getElementById("back-to-top");
+
+        function onScroll() {
+            var scrollY = window.scrollY || window.pageYOffset;
+            if (header) {
+                header.classList.toggle("is-scrolled", scrollY > 12);
+            }
+            if (progressBar) {
+                var height = document.documentElement.scrollHeight - window.innerHeight;
+                var progress = height > 0 ? Math.min(1, scrollY / height) : 0;
+                progressBar.style.width = (progress * 100).toFixed(2) + "%";
+            }
+            if (backToTop) {
+                backToTop.classList.toggle("is-visible", scrollY > 480);
+            }
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        if (backToTop) {
+            backToTop.addEventListener("click", function () {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+        }
+    }
+
+    /* ----------------------------------------------------------
+       PAGE LOADER
+    ---------------------------------------------------------- */
+    function initPageLoader() {
+        var loader = document.getElementById("page-loader");
+        if (!loader) return;
+
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion) {
+            if (loader.parentNode) loader.parentNode.removeChild(loader);
+            return;
+        }
+
+        setTimeout(function () {
+            loader.classList.add("is-done");
+        }, 450);
+    }
+
+    /* ----------------------------------------------------------
+       PAGE TRANSITIONS
+    ---------------------------------------------------------- */
+    function initPageTransitions() {
+        var overlay = document.getElementById("page-transition");
+        if (!overlay) return;
+
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (!reduceMotion) {
+            overlay.classList.add("no-anim", "is-active");
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    overlay.classList.remove("no-anim");
+                    overlay.classList.remove("is-active");
+                });
+            });
+        }
+
+        if (reduceMotion) return;
+
+        document.addEventListener("click", function (event) {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (!(event.target instanceof HTMLElement)) return;
+
+            var link = event.target.closest("a[href]");
+            if (!link) return;
+
+            var href = link.getAttribute("href") || "";
+            if (href.charAt(0) === "#" || href.indexOf(".html") === -1) return;
+            if (link.target === "_blank" || link.hasAttribute("download")) return;
+            if (link.hostname !== window.location.hostname) return;
+
+            event.preventDefault();
+            overlay.classList.add("is-active");
+            setTimeout(function () {
+                window.location.href = link.href;
+            }, 280);
+        });
+
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) {
+                overlay.classList.remove("is-active");
+            }
+        });
+    }
+
+    /* ----------------------------------------------------------
+       PRODUCT QUICK VIEW
+    ---------------------------------------------------------- */
+    function initQuickView() {
+        var modal = document.getElementById("quick-view");
+        if (!modal) return;
+
+        var backdrop = document.getElementById("quick-view-backdrop");
+        var imageEl = document.getElementById("qv-image");
+        var categoryEl = document.getElementById("qv-category");
+        var nameEl = document.getElementById("qv-name");
+        var priceEl = document.getElementById("qv-price");
+        var descEl = document.getElementById("qv-desc");
+        var sizesEl = document.getElementById("qv-sizes");
+        var messageEl = document.getElementById("qv-message");
+        var addBtn = document.getElementById("qv-add");
+        var viewBtn = document.getElementById("qv-view");
+        var closeBtn = document.getElementById("qv-close");
+
+        var currentProduct = null;
+        var selectedSize = "";
+        var lastTrigger = null;
+
+        function setMessage(text, tone) {
+            if (!messageEl) return;
+            messageEl.className = "qv-message" + (tone ? " is-" + tone : "");
+            messageEl.textContent = text || "";
+        }
+
+        function open(product, trigger) {
+            currentProduct = product;
+            selectedSize = "";
+            lastTrigger = trigger || null;
+
+            if (imageEl) {
+                imageEl.src = product.image;
+                imageEl.alt = product.imageAlt;
+            }
+            if (categoryEl) categoryEl.textContent = product.drop + " / " + product.categoryLabel;
+            if (nameEl) nameEl.textContent = product.name;
+            if (priceEl) priceEl.textContent = formatPrice(product.price);
+            if (descEl) descEl.textContent = product.description;
+            if (viewBtn) viewBtn.href = "product.html?id=" + encodeURIComponent(product.id);
+            setMessage("", null);
+
+            if (sizesEl) {
+                sizesEl.innerHTML = "";
+                product.sizes.forEach(function (size) {
+                    var btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "size-button";
+                    btn.setAttribute("aria-pressed", "false");
+                    btn.textContent = size;
+                    btn.addEventListener("click", function () {
+                        sizesEl.querySelectorAll(".size-button").forEach(function (other) {
+                            other.classList.remove("selected");
+                            other.setAttribute("aria-pressed", "false");
+                        });
+                        btn.classList.add("selected");
+                        btn.setAttribute("aria-pressed", "true");
+                        selectedSize = size;
+                        setMessage("Selected size: " + size, null);
+                    });
+                    sizesEl.appendChild(btn);
+                });
+            }
+
+            modal.hidden = false;
+            requestAnimationFrame(function () {
+                modal.classList.add("is-open");
+            });
+            if (backdrop) backdrop.classList.add("is-open");
+            document.body.classList.add("menu-open");
+            if (closeBtn) closeBtn.focus();
+        }
+
+        function close() {
+            modal.classList.remove("is-open");
+            if (backdrop) backdrop.classList.remove("is-open");
+            document.body.classList.remove("menu-open");
+
+            var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            setTimeout(function () {
+                modal.hidden = true;
+            }, reduceMotion ? 0 : 320);
+
+            if (lastTrigger) lastTrigger.focus();
+        }
+
+        if (closeBtn) closeBtn.addEventListener("click", close);
+        if (backdrop) backdrop.addEventListener("click", close);
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && !modal.hidden) close();
+        });
+
+        if (addBtn) {
+            addBtn.addEventListener("click", function () {
+                if (!currentProduct) return;
+                if (!selectedSize) {
+                    setMessage("Please select a size before adding to your bag.", "error");
+                    return;
+                }
+                addItemToBag(currentProduct.id, selectedSize);
+                setMessage("Added " + currentProduct.name + " (Size " + selectedSize + ") to your bag.", "success");
+            });
+        }
+
+        document.addEventListener("click", function (event) {
+            if (!(event.target instanceof HTMLElement)) return;
+            var trigger = event.target.closest("[data-quick-id]");
+            if (!trigger) return;
+
+            var product = getProductById(trigger.getAttribute("data-quick-id"));
+            if (!product) return;
+
+            event.preventDefault();
+            open(product, trigger);
         });
     }
 
@@ -656,13 +921,16 @@
        BOOT
     ---------------------------------------------------------- */
     document.addEventListener("DOMContentLoaded", function () {
-        initAnnouncement();
+        initPageLoader();
+        initPageTransitions();
+        initScrollUI();
         initNavbar();
         updateBagBadges();
         initShopPage();
         initProductPage();
         initCartPage();
         initContactForm();
+        initQuickView();
         initRevealAnimations();
     });
 })();

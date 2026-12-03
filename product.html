@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,8 +12,32 @@
 
 <a href="#main-content" class="skip-link">Skip to content</a>
 
+<div class="page-loader" id="page-loader" aria-hidden="true">
+    <p class="page-loader-mark">AESTYLIA</p>
+    <div class="page-loader-bar"><span></span></div>
+</div>
+
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
 <div class="announcement-bar" data-announcement>
-    DROP 001 — THE FIRST EDIT · CONCEPT PREVIEW
+    <div class="announcement-track" aria-hidden="true">
+        <div class="announcement-group">
+            <span>AESTYLIA — STYLE BEYOND THE ORDINARY.</span>
+            <span class="announcement-dot">●</span>
+            <span>DISCOVER THE LATEST COLLECTION.</span>
+            <span class="announcement-dot">●</span>
+            <span>DESIGNED FOR YOUR EVERYDAY EXPRESSION.</span>
+            <span class="announcement-dot">●</span>
+        </div>
+        <div class="announcement-group">
+            <span>AESTYLIA — STYLE BEYOND THE ORDINARY.</span>
+            <span class="announcement-dot">●</span>
+            <span>DISCOVER THE LATEST COLLECTION.</span>
+            <span class="announcement-dot">●</span>
+            <span>DESIGNED FOR YOUR EVERYDAY EXPRESSION.</span>
+            <span class="announcement-dot">●</span>
+        </div>
+    </div>
 </div>
 
 <header class="site-header">
@@ -256,6 +280,35 @@
         </div>
     </div>
 </footer>
+
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+<button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+<div class="page-transition" id="page-transition" aria-hidden="true"></div>
+
+<div class="quick-view-backdrop" id="quick-view-backdrop"></div>
+<div class="quick-view" id="quick-view" role="dialog" aria-modal="true" aria-labelledby="qv-name" hidden>
+    <div class="quick-view-panel">
+        <button type="button" class="quick-view-close" id="qv-close" aria-label="Close quick view">×</button>
+        <div class="quick-view-media">
+            <img id="qv-image" src="" alt="">
+        </div>
+        <div class="quick-view-info">
+            <p class="eyebrow" id="qv-category"></p>
+            <h3 id="qv-name"></h3>
+            <p class="quick-view-price" id="qv-price"></p>
+            <p class="quick-view-desc" id="qv-desc"></p>
+            <div>
+                <p class="qv-size-label">SELECT SIZE</p>
+                <div class="qv-sizes" id="qv-sizes"></div>
+            </div>
+            <p class="qv-message" id="qv-message" aria-live="polite"></p>
+            <div class="quick-view-actions">
+                <button type="button" class="btn btn-primary" id="qv-add">ADD TO BAG</button>
+                <a href="#" class="btn btn-outline-dark" id="qv-view">VIEW DETAILS</a>
+            </div>
+        </div>
+    </div>
+</div>
 
 <script src="js/products.js"></script>
 <script src="js/app.js"></script>

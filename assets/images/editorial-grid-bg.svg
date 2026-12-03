@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="none" role="img" aria-hidden="true">
+  <g stroke="#77756E" stroke-opacity="0.14" stroke-width="1" fill="none">
+    <!-- Vertical architectural columns -->
+    <line x1="120" y1="0" x2="120" y2="600"/>
+    <line x1="600" y1="0" x2="600" y2="600" stroke-dasharray="4 6"/>
+    <line x1="1080" y1="0" x2="1080" y2="600"/>
+    <!-- Horizontal editorial baselines -->
+    <line x1="0" y1="90" x2="1200" y2="90"/>
+    <line x1="0" y1="510" x2="1200" y2="510"/>
+    <!-- Corner registration marks -->
+    <path d="M40,56 V40 H56"/>
+    <path d="M1144,40 H1160 V56"/>
+    <path d="M40,544 V560 H56"/>
+    <path d="M1144,560 H1160 V544"/>
+  </g>
+</svg>

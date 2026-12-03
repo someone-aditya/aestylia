@@ -1703,7 +1703,7 @@ select {
 /* ==========================================================
    SUBTLE REVEAL MOTION
 ========================================================== */
-.reveal {
+html.js .reveal {
     opacity: 0;
     transform: translateY(18px);
     transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
@@ -1827,5 +1827,597 @@ select {
 
     .hero-actions .btn {
         width: 100%;
+    }
+}
+
+/* ==========================================================
+   V2 — MARQUEE ANNOUNCEMENT
+========================================================== */
+.announcement-bar {
+    padding: 0;
+    overflow: hidden;
+}
+
+.announcement-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 34s linear infinite;
+}
+
+.announcement-group {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+    padding: 9px 21px;
+    white-space: nowrap;
+}
+
+.announcement-dot {
+    font-size: 7px;
+    color: #B5B1A7;
+}
+
+.announcement-bar:hover .announcement-track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ==========================================================
+   V2 — PAGE LOADER
+========================================================== */
+html.js .page-loader {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    background: var(--black);
+    color: var(--cream);
+    transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease);
+    animation: loader-vanish 0.4s var(--ease) 2.8s forwards;
+}
+
+html.js .page-loader.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@keyframes loader-vanish {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+.page-loader-mark {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5em;
+    padding-left: 0.5em;
+    text-transform: uppercase;
+}
+
+.page-loader-bar {
+    width: 150px;
+    height: 1px;
+    background: rgba(240, 238, 232, 0.22);
+    overflow: hidden;
+}
+
+.page-loader-bar span {
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: var(--cream);
+    animation: loader-slide 1.1s var(--ease) infinite;
+}
+
+@keyframes loader-slide {
+    from {
+        transform: translateX(-110%);
+    }
+
+    to {
+        transform: translateX(360%);
+    }
+}
+
+/* ==========================================================
+   V2 — SCROLL PROGRESS & BACK TO TOP
+========================================================== */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    z-index: 400;
+    pointer-events: none;
+}
+
+.scroll-progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--grey);
+}
+
+.back-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 180;
+    width: 46px;
+    height: 46px;
+    background: var(--cream);
+    color: var(--black);
+    border: 1px solid var(--line);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(17, 17, 15, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--black);
+    color: var(--cream);
+    border-color: var(--black);
+}
+
+/* ==========================================================
+   V2 — TOAST NOTIFICATIONS
+========================================================== */
+.toast-stack {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 700;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(420px, calc(100vw - 32px));
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--black);
+    color: var(--cream);
+    border: 1px solid rgba(240, 238, 232, 0.16);
+    box-shadow: 0 18px 44px rgba(17, 17, 15, 0.26);
+    animation: toast-in 0.4s var(--ease);
+}
+
+.toast.is-leaving {
+    animation: toast-out 0.3s var(--ease) forwards;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes toast-out {
+    to {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+.toast-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #B5B1A7;
+}
+
+.toast-msg {
+    margin-top: 3px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+.toast-close {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid rgba(240, 238, 232, 0.25);
+    color: var(--cream);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.toast-close:hover {
+    background: var(--cream);
+    color: var(--black);
+}
+
+/* ==========================================================
+   V2 — BAG PULSE & CARD MOTION
+========================================================== */
+@keyframes bag-pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    35% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.bag-link.is-pulsed {
+    animation: bag-pulse 0.5s var(--ease);
+}
+
+.product-card {
+    transition: transform 0.45s var(--ease), opacity 0.6s var(--ease);
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+}
+
+@keyframes card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.product-card.card-enter {
+    animation: card-enter 0.55s var(--ease) backwards;
+}
+
+.product-card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.card-action-btn {
+    flex: 1;
+    min-height: 42px;
+    padding: 10px 12px;
+    background: transparent;
+    border: 1px solid var(--line);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.card-action-btn:hover {
+    background: var(--black);
+    color: var(--cream);
+    border-color: var(--black);
+}
+
+.card-action-btn.is-accent {
+    background: var(--black);
+    color: var(--cream);
+    border-color: var(--black);
+}
+
+.card-action-btn.is-accent:hover {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+}
+
+/* ==========================================================
+   V2 — PAGE ENTRANCE MOTION
+========================================================== */
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+html.js .hero .eyebrow,
+html.js .hero-content h1,
+html.js .hero-tagline,
+html.js .hero-description,
+html.js .hero-actions,
+html.js .hero-meta-row,
+html.js .page-hero .eyebrow,
+html.js .page-hero h1,
+html.js .page-hero-lead {
+    animation: rise-in 0.7s var(--ease) backwards;
+}
+
+html.js .hero .eyebrow { animation-delay: 0.1s; }
+html.js .hero-content h1 { animation-delay: 0.2s; }
+html.js .hero-tagline { animation-delay: 0.35s; }
+html.js .hero-description { animation-delay: 0.45s; }
+html.js .hero-actions { animation-delay: 0.55s; }
+html.js .hero-meta-row { animation-delay: 0.7s; }
+html.js .page-hero .eyebrow { animation-delay: 0.05s; }
+html.js .page-hero h1 { animation-delay: 0.15s; }
+html.js .page-hero-lead { animation-delay: 0.3s; }
+
+html.js .hero-plate {
+    animation: plate-reveal 0.9s var(--ease) 0.4s backwards;
+}
+
+@keyframes plate-reveal {
+    from {
+        clip-path: inset(0 0 100% 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* ==========================================================
+   V2 — QUICK VIEW MODAL
+========================================================== */
+.quick-view-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 600;
+    background: rgba(17, 17, 15, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease);
+}
+
+.quick-view-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.quick-view {
+    position: fixed;
+    inset: 0;
+    z-index: 610;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    pointer-events: none;
+}
+
+.quick-view[hidden] {
+    display: none;
+}
+
+.quick-view-panel {
+    position: relative;
+    pointer-events: auto;
+    width: min(880px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    background: var(--off-white);
+    border: 1px solid var(--line);
+    box-shadow: 0 32px 80px rgba(17, 17, 15, 0.28);
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.quick-view.is-open .quick-view-panel {
+    opacity: 1;
+    transform: none;
+}
+
+.quick-view-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    width: 42px;
+    height: 42px;
+    background: var(--off-white);
+    border: 1px solid var(--line);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.quick-view-close:hover {
+    background: var(--black);
+    color: var(--cream);
+}
+
+.quick-view-media {
+    background: var(--beige);
+    min-height: 340px;
+}
+
+.quick-view-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.quick-view-info {
+    padding: clamp(22px, 3.5vw, 38px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.quick-view-info h3 {
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.quick-view-price {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.quick-view-desc {
+    color: var(--grey);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.qv-size-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.qv-sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.qv-sizes .size-button {
+    min-width: 52px;
+}
+
+.qv-message {
+    min-height: 18px;
+    font-size: 12px;
+    color: var(--grey);
+}
+
+.qv-message.is-error {
+    color: var(--error);
+    font-weight: 500;
+}
+
+.qv-message.is-success {
+    color: var(--success);
+    font-weight: 500;
+}
+
+.quick-view-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+/* ==========================================================
+   V2 — PAGE TRANSITION OVERLAY
+========================================================== */
+.page-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    background: var(--black);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
+}
+
+.page-transition.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.page-transition.no-anim {
+    transition: none;
+}
+
+/* ==========================================================
+   V2 — RESPONSIVE & REDUCED MOTION
+========================================================== */
+@media (max-width: 700px) {
+    .quick-view-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-view-media {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+    }
+
+    .back-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js .page-loader {
+        display: none;
+    }
+
+    .announcement-track {
+        animation: none;
+    }
+
+    html.js .hero .eyebrow,
+    html.js .hero-content h1,
+    html.js .hero-tagline,
+    html.js .hero-description,
+    html.js .hero-actions,
+    html.js .hero-meta-row,
+    html.js .page-hero .eyebrow,
+    html.js .page-hero h1,
+    html.js .page-hero-lead,
+    html.js .hero-plate,
+    .product-card.card-enter {
+        animation: none;
     }
 }
