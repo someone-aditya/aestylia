@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Bag | AESTYLIA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">AESTYLIA<span>®</span></a>
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="shop.html">SHOP</a>
+        <a href="about.html">OUR STORY</a>
+        <a href="contact.html">CONTACT</a>
+    </nav>
+    <a href="cart.html" class="bag">BAG (<span id="bag-count">0</span>)</a>
+</header>
+
+<main class="cart-page">
+
+    <div class="cart-heading">
+        <p class="eyebrow">AESTYLIA / YOUR SELECTION</p>
+        <h1>YOUR <em>BAG.</em></h1>
+    </div>
+
+    <div class="cart-layout">
+
+        <section class="cart-items">
+            <div id="cart-products"></div>
+            <a href="shop.html" class="continue-shopping">← CONTINUE SHOPPING</a>
+        </section>
+
+        <aside class="cart-summary">
+            <p class="eyebrow">ORDER SUMMARY</p>
+            <h2>SUMMARY</h2>
+
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <strong id="subtotal">₹0</strong>
+            </div>
+
+            <div class="summary-line">
+                <span>Shipping</span>
+                <span>Calculated later</span>
+            </div>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <strong id="total">₹0</strong>
+            </div>
+
+            <button class="checkout-button" id="checkout-button">
+                CHECKOUT — COMING SOON
+            </button>
+
+            <p class="checkout-note">
+                Online ordering and payments are not available yet.
+                This is a preview of the AESTYLIA shopping experience.
+            </p>
+        </aside>
+
+    </div>
+
+</main>
+
+<footer>
+    <a href="index.html" class="logo">AESTYLIA<span>®</span></a>
+    <p>STYLE BEYOND THE ORDINARY.</p>
+    <small>© 2026 AESTYLIA. ALL RIGHTS RESERVED.</small>
+</footer>
+
+<script>
+function getBag() {
+    return JSON.parse(localStorage.getItem("aestylia-bag") || "[]");
+}
+
+function renderCart() {
+    const bag = getBag();
+    const container = document.getElementById("cart-products");
+
+    document.getElementById("bag-count").textContent = bag.length;
+
+    if (bag.length === 0) {
+        container.innerHTML = `
+            <div class="empty-cart">
+                <h2>YOUR BAG IS EMPTY.</h2>
+                <p>Looks like you haven't found your style yet.</p>
+                <a href="shop.html">EXPLORE THE COLLECTION ↗</a>
+            </div>
+        `;
+    } else {
+        container.innerHTML = bag.map((item, index) => `
+            <div class="cart-item">
+                <div class="cart-item-art">AE</div>
+
+                <div class="cart-item-details">
+                    <h3>${item.name}</h3>
+                    <p>SIZE: ${item.size}</p>
+                    <strong>₹${item.price}</strong>
+                    <button class="remove-item" data-index="${index}">
+                        REMOVE
+                    </button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    const subtotal = bag.reduce((sum, item) => sum + Number(item.price), 0);
+
+    document.getElementById("subtotal").textContent = "₹" + subtotal;
+    document.getElementById("total").textContent = "₹" + subtotal;
+
+    document.querySelectorAll(".remove-item").forEach(button => {
+        button.addEventListener("click", () => {
+            const updatedBag = getBag();
+            updatedBag.splice(Number(button.dataset.index), 1);
+            localStorage.setItem("aestylia-bag", JSON.stringify(updatedBag));
+            renderCart();
+        });
+    });
+}
+
+document.getElementById("checkout-button").addEventListener("click", () => {
+    alert("Online checkout is coming soon to AESTYLIA!");
+});
+
+renderCart();
+</script>
+
+</body>
+</html>
