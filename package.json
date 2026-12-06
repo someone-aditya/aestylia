@@ -1,0 +1,20 @@
+{
+  "name": "aestylia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AESTYLIA — Style Beyond the Ordinary. Static storefront migrated to Node.js/Express.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js && node --check src/data/products.js && node --check src/data/promos.js && node --check src/services/payment.js && node --check js/products.js && node --check js/app.js && node --check js/account.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "eslint": "^10.16.0"
+  }
+}

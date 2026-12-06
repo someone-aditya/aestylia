@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="AESTYLIA Garment Swing Hangtag and Packaging Mailer System">
+  <rect x="0" y="0" width="640" height="320" fill="#F6F5F2"/>
+  <rect x="8" y="8" width="624" height="304" fill="none" stroke="#D6D1C7" stroke-width="1"/>
+
+  <!-- Left: Garment Swing Hangtag -->
+  <g transform="translate(46, 26)">
+    <rect x="0" y="0" width="160" height="268" fill="#0D0D0D"/>
+    <rect x="8" y="8" width="144" height="252" fill="none" stroke="#EAE5DC" stroke-opacity="0.22" stroke-width="1"/>
+    <!-- Hangtag punch hole + cord -->
+    <circle cx="80" cy="22" r="5" fill="#F6F5F2" stroke="#D6D1C7" stroke-width="1.2"/>
+    <line x1="80" y1="0" x2="80" y2="17" stroke="#6E6A63" stroke-width="1.5"/>
+
+    <!-- AE Emblem -->
+    <g transform="translate(58, 52)" fill="#EAE5DC">
+      <rect x="0" y="0" width="44" height="44" fill="none" stroke="#EAE5DC" stroke-width="1.5"/>
+      <path fill-rule="evenodd" d="M8.5,33 L15,10 L18.5,10 L25,33 L21.6,33 L19.6,25.5 L13.9,25.5 L11.9,33 Z M14.6,22.5 L18.9,22.5 L16.8,14.6 Z"/>
+      <path d="M27.8,10 H35.5 V12.9 H30.8 V19.9 H34.8 V22.7 H30.8 V30.1 H35.8 V33 H27.8 Z"/>
+    </g>
+
+    <text x="80" y="132" text-anchor="middle" fill="#EAE5DC" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="5.5">AESTYLIA</text>
+    <line x1="28" y1="146" x2="132" y2="146" stroke="#EAE5DC" stroke-opacity="0.25" stroke-width="1"/>
+    <text x="80" y="168" text-anchor="middle" fill="#D6D1C7" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="6.4" font-weight="600" letter-spacing="2.2">STYLE BEYOND THE ORDINARY.</text>
+
+    <text x="80" y="218" text-anchor="middle" fill="#6E6A63" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="7" font-weight="600" letter-spacing="2.4">DROP 001 / ARCHIVE</text>
+    <text x="80" y="236" text-anchor="middle" fill="#EAE5DC" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="7.2" font-weight="500" letter-spacing="2">SIZE [ ___ ]</text>
+  </g>
+
+  <!-- Right: Architectural Apparel Mailer Box -->
+  <g transform="translate(248, 42)">
+    <rect x="0" y="0" width="346" height="236" fill="#EAE5DC" stroke="#0D0D0D" stroke-width="1.4"/>
+    <line x1="0" y1="54" x2="346" y2="54" stroke="#0D0D0D" stroke-opacity="0.24" stroke-width="1"/>
+    <line x1="0" y1="186" x2="346" y2="186" stroke="#0D0D0D" stroke-opacity="0.24" stroke-width="1"/>
+
+    <!-- Crosshair registration marks -->
+    <g stroke="#0D0D0D" stroke-width="1.2">
+      <line x1="16" y1="22" x2="26" y2="22"/>
+      <line x1="21" y1="17" x2="21" y2="27"/>
+      <line x1="320" y1="22" x2="330" y2="22"/>
+      <line x1="325" y1="17" x2="325" y2="27"/>
+    </g>
+
+    <text x="173" y="26" text-anchor="middle" fill="#6E6A63" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="7.5" font-weight="600" letter-spacing="3.2">ATELIER DISPATCH SYSTEM · BOX SPEC</text>
+
+    <!-- Center Box Branding -->
+    <text x="173" y="118" text-anchor="middle" fill="#0D0D0D" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="11">AESTYLIA</text>
+    <text x="173" y="146" text-anchor="middle" fill="#1C1C1E" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="600" letter-spacing="3.6">STYLE BEYOND THE ORDINARY.</text>
+
+    <text x="20" y="216" fill="#6E6A63" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="7.5" font-weight="600" letter-spacing="2.2">DROP 001</text>
+    <text x="326" y="216" text-anchor="end" fill="#0D0D0D" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="7.5" font-weight="600" letter-spacing="2.2">AE — STUDIO ARCHIVE</text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 120" role="img" aria-label="AESTYLIA Woven Garment Neck Label">
+  <!-- Woven matte obsidian label patch -->
+  <rect x="8" y="8" width="264" height="104" fill="#11110F"/>
+  <!-- Inner stitched border -->
+  <rect x="15" y="15" width="250" height="90" fill="none" stroke="#F0EEE8" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- Corner tack stitches -->
+  <g stroke="#DEDBD2" stroke-width="1.6" stroke-linecap="square">
+    <line x1="12" y1="22" x2="22" y2="22"/>
+    <line x1="258" y1="22" x2="268" y2="22"/>
+    <line x1="12" y1="98" x2="22" y2="98"/>
+    <line x1="258" y1="98" x2="268" y2="98"/>
+  </g>
+
+  <!-- AE Emblem -->
+  <g transform="translate(124, 24)" fill="#F0EEE8">
+    <rect x="0" y="0" width="32" height="24" fill="none" stroke="#F0EEE8" stroke-width="1.1"/>
+    <path fill-rule="evenodd" d="M6,19 L10.2,5 L12.6,5 L16.8,19 L14.5,19 L13.2,14.5 L9.6,14.5 L8.3,19 Z M10.1,12.6 L12.7,12.6 L11.4,8.0 Z"/>
+    <path d="M19.2,5 H25.6 V7.1 H21.6 V11.0 H25.0 V13.0 H21.6 V16.9 H25.8 V19 H19.2 Z"/>
+  </g>
+
+  <!-- Brand Wordmark & Garment Spec -->
+  <text x="140" y="69" text-anchor="middle" fill="#EAE5DC" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="7.2">AESTYLIA®</text>
+  <text x="140" y="87" text-anchor="middle" fill="#C7C3BA" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="7" font-weight="500" letter-spacing="2.6">STYLE BEYOND THE ORDINARY.</text>
+  <text x="140" y="99" text-anchor="middle" fill="#8C8980" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="6.2" font-weight="600" letter-spacing="2.4">DROP 001 · ARCHITECTURAL STREETWEAR</text>
+</svg>

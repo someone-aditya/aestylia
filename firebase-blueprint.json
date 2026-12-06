@@ -1,0 +1,440 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile and account preferences isolated to the document owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication UID matching the parent document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "full_name": {
+          "type": "string",
+          "description": "Customer full name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Customer email address.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional customer phone number.",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "role": {
+          "type": "string",
+          "description": "Account role fixed to customer on client writes.",
+          "enum": ["customer"]
+        },
+        "terms_accepted": {
+          "type": "boolean",
+          "description": "Whether the customer accepted terms and privacy disclosures."
+        },
+        "marketing_opt_in": {
+          "type": "boolean",
+          "description": "Optional brand drop updates consent."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "full_name",
+        "email",
+        "phone",
+        "role",
+        "terms_accepted",
+        "marketing_opt_in",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved catalog product in a customer's deduplicated wishlist subcollection.",
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "Owner UID matching parent user path.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "product_id": {
+          "type": "string",
+          "description": "Catalog product ID matching the wishlist document ID.",
+          "enum": ["core", "graphic", "oversized"],
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the product was saved."
+        }
+      },
+      "required": ["user_id", "product_id", "created_at"]
+    },
+    "BagItem": {
+      "title": "BagItem",
+      "description": "Persisted shopping bag line item synced for signed-in verified customers.",
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "Owner UID matching parent user path.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "product_id": {
+          "type": "string",
+          "description": "Catalog product ID.",
+          "enum": ["core", "graphic", "oversized"],
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "size": {
+          "type": "string",
+          "description": "Selected garment size.",
+          "enum": ["S", "M", "L", "XL"]
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Quantity between 1 and 20."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the bag line update."
+        }
+      },
+      "required": ["user_id", "product_id", "size", "quantity", "updated_at"]
+    },
+    "SavedAddress": {
+      "title": "SavedAddress",
+      "description": "Customer shipping address record owned strictly by the customer.",
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "Owner UID matching parent user path.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "description": "Short address label such as Home or Studio.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "full_name": {
+          "type": "string",
+          "description": "Recipient full name.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "description": "Recipient contact phone number.",
+          "minLength": 6,
+          "maxLength": 24
+        },
+        "address_line_1": {
+          "type": "string",
+          "description": "Primary street address line.",
+          "minLength": 4,
+          "maxLength": 160
+        },
+        "address_line_2": {
+          "type": "string",
+          "description": "Optional apartment, floor, or landmark.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "city": {
+          "type": "string",
+          "description": "City name.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "description": "State or region name.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "postal_code": {
+          "type": "string",
+          "description": "Postal or PIN code.",
+          "minLength": 3,
+          "maxLength": 20
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "is_default": {
+          "type": "boolean",
+          "description": "Whether this is the default delivery address."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when address was added."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest address edit."
+        }
+      },
+      "required": [
+        "user_id",
+        "label",
+        "full_name",
+        "phone",
+        "address_line_1",
+        "address_line_2",
+        "city",
+        "state",
+        "postal_code",
+        "country",
+        "is_default",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "CustomerOrder": {
+      "title": "CustomerOrder",
+      "description": "Immutable customer order record submitted at checkout with server-verified pending status and owner isolation.",
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "Owner UID matching parent user path.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "order_number": {
+          "type": "string",
+          "description": "Human-readable order code (AE-YYYY-XXXXXX).",
+          "minLength": 10,
+          "maxLength": 20,
+          "pattern": "^AE-[0-9]{4}-[A-Z0-9]{4,8}$"
+        },
+        "status": {
+          "type": "string",
+          "description": "Fulfilment status (must be pending on client create; promoted only by backend Admin SDK).",
+          "enum": ["pending", "confirmed", "shipped", "delivered", "cancelled"]
+        },
+        "payment_method": {
+          "type": "string",
+          "description": "Order confirmation channel.",
+          "enum": ["whatsapp_inquiry", "email_inquiry", "razorpay_pending"]
+        },
+        "subtotal": {
+          "type": "integer",
+          "description": "Bag subtotal in INR before promo discount."
+        },
+        "discount_amount": {
+          "type": "integer",
+          "description": "Promo discount amount in INR (>= 0 and < subtotal)."
+        },
+        "total": {
+          "type": "integer",
+          "description": "Final order total in INR (subtotal - discount_amount)."
+        },
+        "promo_code": {
+          "type": "string",
+          "description": "Applied promo code or empty string.",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency symbol fixed to INR.",
+          "enum": ["₹"]
+        },
+        "items_count": {
+          "type": "integer",
+          "description": "Total unit quantity ordered."
+        },
+        "items_summary": {
+          "type": "string",
+          "description": "Serialized line-item summary for order history.",
+          "minLength": 4,
+          "maxLength": 800
+        },
+        "shipping_name": {
+          "type": "string",
+          "description": "Recipient full name.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "shipping_phone": {
+          "type": "string",
+          "description": "Recipient phone number.",
+          "minLength": 6,
+          "maxLength": 24
+        },
+        "shipping_email": {
+          "type": "string",
+          "format": "email",
+          "description": "Recipient email.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "shipping_address": {
+          "type": "string",
+          "description": "Formatted street, city, state, postal code, country.",
+          "minLength": 8,
+          "maxLength": 400
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when order was placed."
+        }
+      },
+      "required": [
+        "user_id",
+        "order_number",
+        "status",
+        "payment_method",
+        "subtotal",
+        "discount_amount",
+        "total",
+        "promo_code",
+        "currency",
+        "items_count",
+        "items_summary",
+        "shipping_name",
+        "shipping_phone",
+        "shipping_email",
+        "shipping_address",
+        "created_at"
+      ]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Verified-account customer product review stored with pending moderation status and strict non-spoofable purchase verification flag.",
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "Author Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "product_id": {
+          "type": "string",
+          "description": "Catalog product ID.",
+          "enum": ["core", "graphic", "oversized"],
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "author_name": {
+          "type": "string",
+          "description": "Display name shown alongside review.",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Integer star rating from 1 to 5."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short review headline.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "comment": {
+          "type": "string",
+          "description": "Customer feedback text.",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "verified_purchase": {
+          "type": "boolean",
+          "description": "Server-assigned purchase badge (strictly false on client writes)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Moderation status (strictly pending on client create).",
+          "enum": ["pending", "published"]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when review was submitted."
+        }
+      },
+      "required": [
+        "user_id",
+        "product_id",
+        "author_name",
+        "rating",
+        "title",
+        "comment",
+        "verified_purchase",
+        "status",
+        "created_at"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile document (owner-only read/write, email-verified required)."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Customer wishlist items keyed by catalog product ID."
+    },
+    "/users/{userId}/bag/{itemKey}": {
+      "schema": { "$ref": "#/entities/BagItem" },
+      "description": "Customer shopping bag items keyed by productId_size."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/SavedAddress" },
+      "description": "Customer saved delivery addresses."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/CustomerOrder" },
+      "description": "Read-only customer order history."
+    },
+    "/product_reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Customer product reviews (public read for published; owner read for own pending; verified-user create with forced pending status)."
+    }
+  }
+}

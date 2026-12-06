@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore AESTYLIA DROP 001 piece details, sizing, and concept preview.">
+    <meta name="description" content="Explore AESTYLIA DROP 001 piece details, gallery, sizing, and concept preview.">
+    <meta property="og:title" content="Product | AESTYLIA">
+    <meta property="og:description" content="Explore AESTYLIA DROP 001 piece details and sizing.">
     <title>Product | AESTYLIA</title>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="style.css">
@@ -13,7 +15,7 @@
 <a href="#main-content" class="skip-link">Skip to content</a>
 
 <div class="page-loader" id="page-loader" aria-hidden="true">
-    <p class="page-loader-mark">AESTYLIA</p>
+    <img src="assets/logos/aestylia-logo-light.svg" alt="AESTYLIA" class="page-loader-mark" width="150" height="22">
     <div class="page-loader-bar"><span></span></div>
 </div>
 
@@ -23,37 +25,65 @@
     <div class="announcement-track" aria-hidden="true">
         <div class="announcement-group">
             <span>AESTYLIA — STYLE BEYOND THE ORDINARY.</span>
-            <span class="announcement-dot">●</span>
+            <span class="announcement-sep">/</span>
             <span>DISCOVER THE LATEST COLLECTION.</span>
-            <span class="announcement-dot">●</span>
+            <span class="announcement-sep">/</span>
             <span>DESIGNED FOR YOUR EVERYDAY EXPRESSION.</span>
-            <span class="announcement-dot">●</span>
+            <span class="announcement-sep">/</span>
         </div>
         <div class="announcement-group">
             <span>AESTYLIA — STYLE BEYOND THE ORDINARY.</span>
-            <span class="announcement-dot">●</span>
+            <span class="announcement-sep">/</span>
             <span>DISCOVER THE LATEST COLLECTION.</span>
-            <span class="announcement-dot">●</span>
+            <span class="announcement-sep">/</span>
             <span>DESIGNED FOR YOUR EVERYDAY EXPRESSION.</span>
-            <span class="announcement-dot">●</span>
+            <span class="announcement-sep">/</span>
         </div>
     </div>
 </div>
 
 <header class="site-header">
     <div class="navbar">
-        <a href="index.html" class="logo">AESTYLIA<span>®</span></a>
+        <a href="index.html" class="logo" aria-label="AESTYLIA Home">
+            <img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
+        </a>
 
         <nav class="nav-links" aria-label="Main navigation">
-            <a href="index.html">HOME</a>
             <a href="shop.html" aria-current="page">SHOP</a>
-            <a href="about.html">OUR STORY</a>
-            <a href="contact.html">CONTACT</a>
+            <a href="drops.html">DROPS</a>
+            <a href="lookbook.html">LOOKBOOK</a>
+            <a href="journal.html">JOURNAL</a>
+            <a href="about.html">ABOUT</a>
         </nav>
 
         <div class="nav-actions">
+            <button type="button" class="search-trigger" data-search-open aria-label="Search collection" aria-expanded="false" aria-controls="search-overlay">
+                <svg class="search-trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-3.5-3.5"/>
+                </svg>
+                <span class="search-trigger-label">SEARCH</span>
+            </button>
+            <button type="button" class="wishlist-header-btn" data-wishlist-open aria-label="Open wishlist drawer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M12 20.4s-7-4.5-9.2-8.7C1 8.3 2.8 4.5 6.8 4.5c2.1 0 3.9 1.1 5.2 2.8 1.3-1.7 3.1-2.8 5.2-2.8 4 0 5.8 3.8 4 7.2-2.2 4.2-9.2 8.7-9.2 8.7Z"/>
+                </svg>
+                <span class="wishlist-count-badge" data-wishlist-count>0</span>
+            </button>
+            <a href="login.html" class="account-link" data-account-link aria-label="Sign in to AESTYLIA account">
+                <svg class="account-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M5 20a7 7 0 0 1 14 0"/>
+                </svg>
+                <span class="account-status-dot" aria-hidden="true"></span>
+                <span class="account-link-label" data-account-label>ACCOUNT</span>
+            </a>
             <a href="cart.html" class="bag-link" aria-label="Shopping bag">
-                BAG (<span id="bag-count" data-bag-count>0</span>)
+                <svg class="bag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M6 7h12l1 13H5L6 7Z"/>
+                    <path d="M9 7V6a3 3 0 0 1 6 0v1"/>
+                </svg>
+                <span>BAG (<span id="bag-count" class="bag-count-num" data-bag-count>0</span>)</span>
             </a>
             <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
                 <span class="nav-toggle-lines" aria-hidden="true">
@@ -69,16 +99,25 @@
 <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile navigation">
     <div>
         <div class="drawer-top">
-            <a href="index.html" class="logo">AESTYLIA<span>®</span></a>
+            <a href="index.html" class="logo" aria-label="AESTYLIA Home">
+                <img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
+            </a>
             <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">×</button>
         </div>
         <nav class="drawer-nav" aria-label="Mobile menu links">
             <a href="index.html">Home <span>↗</span></a>
             <a href="shop.html" aria-current="page">Shop <span>↗</span></a>
-            <a href="about.html">Our Story <span>↗</span></a>
+            <a href="drops.html">Drops <span>↗</span></a>
+            <a href="lookbook.html">Lookbook <span>↗</span></a>
+            <a href="journal.html">Journal <span>↗</span></a>
+            <a href="about.html">About <span>↗</span></a>
             <a href="contact.html">Contact <span>↗</span></a>
-            <a href="cart.html">Bag (<span data-bag-count>0</span>) <span>↗</span></a>
+            <a href="cart.html">Bag (<span class="bag-count-num" data-bag-count>0</span>) <span>↗</span></a>
         </nav>
+        <div class="drawer-account-section">
+            <p class="drawer-account-eyebrow">ACCOUNT</p>
+            <div class="drawer-account-links" data-drawer-account-slot></div>
+        </div>
     </div>
     <div class="drawer-footer">
         <p>STYLE BEYOND THE ORDINARY.</p>
@@ -103,12 +142,33 @@
             <div class="product-layout">
 
                 <div class="product-stage">
-                    <div class="product-stage-frame">
-                        <img id="product-image" src="assets/images/core-tee.svg" alt="AE Core Tee concept garment mockup">
+                    <div class="product-stage-frame product-stage-zoom-wrap" id="product-stage-frame">
+                        <img id="product-image" src="assets/images/core-tee-editorial.jpg" alt="AE Core Tee in obsidian black with crisp chest AESTYLIA print worn in studio" width="900" height="1200">
+                        <button type="button" class="product-zoom-btn" id="product-zoom-open" aria-label="Open full-screen gallery zoom">
+                            <span aria-hidden="true">⊕</span> ZOOM
+                        </button>
+                    </div>
+                    <div class="product-gallery-thumbs" id="product-gallery-thumbs" role="group" aria-label="Product image gallery">
+                        <button type="button" class="gallery-thumb is-active" data-gallery-index="0" aria-pressed="true">
+                            <img src="assets/images/core-tee-editorial.jpg" alt="Lookbook Studio">
+                            <span class="gallery-thumb-label">01 / Lookbook Studio</span>
+                        </button>
+                        <button type="button" class="gallery-thumb" data-gallery-index="1" aria-pressed="false">
+                            <img src="assets/images/product-core.webp" alt="Clean Profile">
+                            <span class="gallery-thumb-label">02 / Clean Profile</span>
+                        </button>
+                        <button type="button" class="gallery-thumb" data-gallery-index="2" aria-pressed="false">
+                            <img src="assets/images/detail-necklabel.jpg" alt="Woven Label">
+                            <span class="gallery-thumb-label">03 / Woven Label</span>
+                        </button>
+                        <button type="button" class="gallery-thumb" data-gallery-index="3" aria-pressed="false">
+                            <img src="assets/images/core-tee.svg" alt="Concept Flat-Lay">
+                            <span class="gallery-thumb-label">04 / Concept Flat-Lay</span>
+                        </button>
                     </div>
                     <div class="product-stage-note">
-                        <span id="product-color-label">Obsidian Black · Concept Mockup</span>
-                        <span>STUDIO CONCEPT PREVIEW</span>
+                        <span id="product-color-label">Obsidian Black · Drop 001</span>
+                        <span>CLICK IMAGE OR ZOOM ↗</span>
                     </div>
                 </div>
 
@@ -118,15 +178,25 @@
                     <h1 id="product-name">AE CORE TEE</h1>
 
                     <p class="product-price" id="product-price">₹799</p>
+                    <span class="product-tax-note">Inclusive of all taxes · Drop 001</span>
 
                     <p class="product-description" id="product-description">
                         A clean everyday essential, designed for your own perspective.
                     </p>
 
+                    <p class="eyebrow" id="product-fit-note" style="margin: 14px 0 6px; color: var(--charcoal);">
+                        Relaxed Classic Fit — tailored shoulder with clean everyday drape.
+                    </p>
+
+                    <div class="pdp-colorway-block" aria-label="Explore Drop 001 colorways">
+                        <p class="eyebrow">DROP 001 · COLORWAY STUDY</p>
+                        <div class="pdp-colorway-swatches" id="pdp-colorway-swatches"></div>
+                    </div>
+
                     <div class="product-option">
                         <div class="option-header">
                             <span>SELECT SIZE</span>
-                            <a href="#size-guide" class="size-guide-jump">SIZE GUIDE</a>
+                            <button type="button" class="size-guide-jump" id="open-size-guide-modal" data-open-size-guide aria-haspopup="dialog" aria-controls="size-guide-modal">SIZE GUIDE</button>
                         </div>
 
                         <div class="size-options" id="size-options" role="group" aria-label="Available sizes">
@@ -137,9 +207,23 @@
                         </div>
                     </div>
 
-                    <button type="button" class="btn btn-primary add-to-bag" id="add-to-bag">
-                        ADD TO BAG — <span id="button-price">₹799</span>
-                    </button>
+                    <div class="purchase-row">
+                        <div class="product-qty-wrap" aria-label="Quantity selector">
+                            <button type="button" class="qty-btn" id="product-qty-dec" aria-label="Decrease quantity" disabled>−</button>
+                            <span class="qty-value" id="product-qty-value" aria-live="polite">1</span>
+                            <button type="button" class="qty-btn" id="product-qty-inc" aria-label="Increase quantity">+</button>
+                        </div>
+                        <button type="button" class="btn btn-primary add-to-bag" id="add-to-bag" data-magnetic>
+                            ADD TO BAG — <span id="button-price">₹799</span>
+                        </button>
+                    </div>
+
+                    <div class="pdp-wishlist-row">
+                        <button type="button" class="pdp-wishlist-btn" id="product-wishlist-btn" data-wishlist-id="core" aria-pressed="false" aria-label="Save AE CORE TEE to wishlist">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20.4s-7-4.5-9.2-8.7C1 8.3 2.8 4.5 6.8 4.5c2.1 0 3.9 1.1 5.2 2.8 1.3-1.7 3.1-2.8 5.2-2.8 4 0 5.8 3.8 4 7.2-2.2 4.2-9.2 8.7-9.2 8.7Z"/></svg>
+                            <span class="wishlist-btn-label">SAVE TO WISHLIST</span>
+                        </button>
+                    </div>
 
                     <p class="product-message" id="product-message" aria-live="polite">
                         Select a size to add this piece to your bag.
@@ -154,7 +238,7 @@
                             <div class="accordion-panel" id="panel-details">
                                 <ul>
                                     <li>• Part of AESTYLIA® — The First Edit (DROP 001).</li>
-                                    <li>• Concept preview presentation; final production imagery will replace studio mockups at launch.</li>
+                                    <li>• Concept preview presentation featuring studio imagery and garment flat-lay views.</li>
                                     <li>• Style beyond the ordinary — built for minimal and expressive everyday styling.</li>
                                 </ul>
                             </div>
@@ -218,6 +302,99 @@
         </div>
     </section>
 
+    <section class="reviews-section" id="product-reviews-section" aria-labelledby="reviews-heading">
+        <div class="container">
+            <div class="reviews-header">
+                <div>
+                    <p class="eyebrow">CUSTOMER PERSPECTIVE</p>
+                    <h2 id="reviews-heading">PIECE <em>REVIEWS</em></h2>
+                </div>
+                <div class="reviews-summary-meta">
+                    <strong id="reviews-avg-score">No ratings yet</strong>
+                    <span id="reviews-total-count">0 published reviews</span>
+                </div>
+            </div>
+
+            <div class="reviews-toolbar">
+                <span class="eyebrow" id="reviews-filter-status">ALL PUBLISHED FEEDBACK</span>
+                <div class="reviews-toolbar-controls">
+                    <div class="sort-wrap">
+                        <label for="reviews-filter-rating">RATING</label>
+                        <select id="reviews-filter-rating" class="sort-select">
+                            <option value="all">All Ratings</option>
+                            <option value="5">5 Stars</option>
+                            <option value="4">4+ Stars</option>
+                            <option value="3">3+ Stars</option>
+                        </select>
+                    </div>
+                    <div class="sort-wrap">
+                        <label for="reviews-sort-select">SORT</label>
+                        <select id="reviews-sort-select" class="sort-select">
+                            <option value="newest">Newest First</option>
+                            <option value="highest">Highest Rated</option>
+                            <option value="lowest">Lowest Rated</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="reviews-list" id="reviews-list">
+                    <div class="review-empty-card">
+                        <p class="eyebrow">DROP 001 FEEDBACK</p>
+                        <h3>0 REVIEWS SO FAR</h3>
+                        <p>Be the first verified member to share perspective on fit, fabric feel, and everyday styling for this piece.</p>
+                    </div>
+                </div>
+
+                <aside class="reviews-form-card" aria-label="Write a review">
+                    <p class="eyebrow">SHARE FEEDBACK</p>
+                    <h3>WRITE A REVIEW</h3>
+
+                    <div id="review-auth-prompt" class="review-auth-prompt">
+                        <p class="review-auth-note">
+                            Sign in with a verified AESTYLIA account to share feedback on this piece. Unauthenticated visitors cannot submit reviews.
+                        </p>
+                        <a href="login.html?redirect=product.html" class="btn btn-outline-dark" id="review-signin-link">SIGN IN TO REVIEW <span aria-hidden="true">↗</span></a>
+                    </div>
+
+                    <div id="review-form-wrap" hidden>
+                        <form class="auth-form" id="review-form" novalidate>
+                            <div class="form-field">
+                                <label>RATING</label>
+                                <div class="star-picker" role="group" aria-label="Select star rating">
+                                    <button type="button" class="star-btn is-active" data-star-rating="1" aria-pressed="false" aria-label="1 star">★</button>
+                                    <button type="button" class="star-btn is-active" data-star-rating="2" aria-pressed="false" aria-label="2 stars">★</button>
+                                    <button type="button" class="star-btn is-active" data-star-rating="3" aria-pressed="false" aria-label="3 stars">★</button>
+                                    <button type="button" class="star-btn is-active" data-star-rating="4" aria-pressed="false" aria-label="4 stars">★</button>
+                                    <button type="button" class="star-btn is-active" data-star-rating="5" aria-pressed="true" aria-label="5 stars">★</button>
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="review-title">HEADLINE</label>
+                                <input type="text" id="review-title" placeholder="Crisp collar &amp; clean drape" maxlength="80" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="review-comment">YOUR FEEDBACK</label>
+                                <textarea id="review-comment" rows="4" placeholder="Share how you styled it, sizing notes, or everyday feel..." maxlength="600" required></textarea>
+                            </div>
+
+                            <p style="font-size: 12px; color: var(--grey); line-height: 1.5;">
+                                Submitted reviews enter moderation before appearing publicly. Verified-purchase tags are granted only server-side after order completion.
+                            </p>
+
+                            <div class="auth-status" id="review-form-status" role="status" aria-live="polite" hidden></div>
+
+                            <button type="submit" class="btn btn-primary" id="review-submit-btn">SUBMIT REVIEW <span class="btn-arrow" aria-hidden="true">↗</span></button>
+                        </form>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
     <section class="related-section">
         <div class="container">
             <div class="section-heading">
@@ -225,19 +402,65 @@
                     <p class="eyebrow">DROP 001</p>
                     <h2>MORE FROM <em>THE EDIT</em></h2>
                 </div>
-                <a href="shop.html" class="text-link">BACK TO SHOP ↗</a>
+                <a href="shop.html" class="text-link">BACK TO SHOP <span aria-hidden="true">↗</span></a>
             </div>
+            <div class="reveal-rule" aria-hidden="true" style="margin-bottom: 36px;"></div>
             <div class="related-grid" id="related-products"></div>
+        </div>
+    </section>
+
+    <section class="recently-viewed-section" id="recently-viewed-section" hidden>
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">BROWSING HISTORY</p>
+                    <h2>RECENTLY <em>VIEWED</em></h2>
+                </div>
+            </div>
+            <div class="reveal-rule" aria-hidden="true" style="margin-bottom: 32px;"></div>
+            <div class="recently-viewed-grid" id="recently-viewed-grid"></div>
         </div>
     </section>
 
 </main>
 
+<div class="pdp-mobile-bar" id="pdp-mobile-bar" aria-label="Quick purchase bar">
+    <div class="pdp-mobile-bar-info">
+        <span class="pdp-mobile-bar-title" id="pdp-mobile-title">AE CORE TEE</span>
+        <span class="pdp-mobile-bar-price" id="pdp-mobile-price">₹799</span>
+    </div>
+    <button type="button" class="btn btn-primary" id="pdp-mobile-add">ADD TO BAG</button>
+</div>
+
 <footer class="site-footer">
     <div class="container">
+        <div class="footer-newsletter">
+            <div>
+                <p class="eyebrow">AESTYLIA DISPATCH</p>
+                <h2>BE PART OF THE <em>DIFFERENT.</em></h2>
+                <p class="footer-newsletter-sub">
+                    Preview newsletter interest for future drops and journal notes. Email delivery integration is not yet connected.
+                </p>
+            </div>
+            <form class="newsletter-form" data-newsletter-form novalidate>
+                <div class="newsletter-row">
+                    <label for="newsletter-email-product" class="sr-only">Email address</label>
+                    <input type="email" id="newsletter-email-product" name="email" placeholder="Enter your email address" autocomplete="email" required>
+                    <button type="submit" class="btn btn-primary">NOTIFY ME <span class="btn-arrow" aria-hidden="true">↗</span></button>
+                </div>
+                <label class="newsletter-consent">
+                    <input type="checkbox" name="consent" required>
+                    <span>I understand this preview validates my email locally and no mailing-list delivery service is active yet.</span>
+                </label>
+                <p class="newsletter-feedback" aria-live="polite" hidden></p>
+            </form>
+        </div>
+
         <div class="footer-grid">
             <div>
-                <a href="index.html" class="logo">AESTYLIA<span>®</span></a>
+                <a href="index.html" class="logo" aria-label="AESTYLIA Home">
+                    <img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
+                </a>
                 <p class="footer-brand-tagline">STYLE BEYOND THE ORDINARY.</p>
                 <p class="footer-brand-copy">
                     Contemporary fashion and streetwear shaped around individuality, simplicity, and personal expression.
@@ -247,28 +470,32 @@
             <div class="footer-col">
                 <h3>SHOP</h3>
                 <ul>
-                    <li><a href="shop.html">All Products</a></li>
+                    <li><a href="shop.html">All Drop 001</a></li>
+                    <li><a href="drops.html">Drops Archive</a></li>
                     <li><a href="shop.html?category=essentials">Essentials</a></li>
                     <li><a href="shop.html?category=graphic">Graphic Collection</a></li>
-                    <li><a href="shop.html?category=streetwear">Streetwear</a></li>
+                    <li><a href="shop.html?category=streetwear">Oversized / Streetwear</a></li>
                 </ul>
             </div>
 
             <div class="footer-col">
-                <h3>BRAND</h3>
+                <h3>EDITORIAL &amp; ACCOUNT</h3>
                 <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">Our Story</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-col">
-                <h3>SUPPORT &amp; SOCIAL</h3>
-                <ul>
+                    <li><a href="lookbook.html">Lookbook</a></li>
+                    <li><a href="journal.html">Journal</a></li>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="account.html?tab=wishlist">Wishlist</a></li>
                     <li><a href="cart.html">Shopping Bag</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>BRAND &amp; SUPPORT</h3>
+                <ul>
+                    <li><a href="about.html">Our Story</a></li>
                     <li><a href="product.html?id=core#size-guide">Size Guide</a></li>
-                    <li><a href="contact.html">Inquiries (Preview)</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Sign In / Join</a></li>
                     <li><span class="footer-placeholder">Social channels — Coming soon</span></li>
                 </ul>
             </div>
@@ -290,7 +517,11 @@
     <div class="quick-view-panel">
         <button type="button" class="quick-view-close" id="qv-close" aria-label="Close quick view">×</button>
         <div class="quick-view-media">
-            <img id="qv-image" src="" alt="">
+            <img id="qv-image" src="assets/logos/aestylia-monogram.svg" alt="">
+            <div class="qv-view-toggle" id="qv-view-toggle" hidden>
+                <button type="button" class="qv-view-btn is-active" data-qv-view="0">Studio</button>
+                <button type="button" class="qv-view-btn" data-qv-view="1">Concept</button>
+            </div>
         </div>
         <div class="quick-view-info">
             <p class="eyebrow" id="qv-category"></p>
@@ -304,14 +535,116 @@
             <p class="qv-message" id="qv-message" aria-live="polite"></p>
             <div class="quick-view-actions">
                 <button type="button" class="btn btn-primary" id="qv-add">ADD TO BAG</button>
+                <button type="button" class="qv-wishlist-btn" id="qv-wishlist" aria-pressed="false" aria-label="Save to wishlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20.4s-7-4.5-9.2-8.7C1 8.3 2.8 4.5 6.8 4.5c2.1 0 3.9 1.1 5.2 2.8 1.3-1.7 3.1-2.8 5.2-2.8 4 0 5.8 3.8 4 7.2-2.2 4.2-9.2 8.7-9.2 8.7Z"/></svg>
+                </button>
                 <a href="#" class="btn btn-outline-dark" id="qv-view">VIEW DETAILS</a>
             </div>
         </div>
     </div>
 </div>
 
+<div class="zoom-lightbox-backdrop" id="zoom-modal-backdrop"></div>
+<div class="zoom-lightbox" id="zoom-modal" role="dialog" aria-modal="true" aria-labelledby="zoom-modal-caption" hidden>
+    <div class="zoom-lightbox-bar">
+        <span id="zoom-modal-caption">AE CORE TEE — Lookbook Studio</span>
+        <span class="tabular" id="zoom-modal-counter">01 / 04</span>
+        <button type="button" class="zoom-close-btn" id="zoom-modal-close" aria-label="Close gallery zoom">×</button>
+    </div>
+    <div class="zoom-lightbox-stage">
+        <button type="button" class="zoom-nav-btn is-prev" id="zoom-prev" aria-label="Previous image">←</button>
+        <img id="zoom-modal-img" src="assets/images/core-tee-editorial.jpg" alt="Zoomed piece preview">
+        <button type="button" class="zoom-nav-btn is-next" id="zoom-next" aria-label="Next image">→</button>
+    </div>
+    <p class="zoom-lightbox-hint">CLICK IMAGE TO TOGGLE 1.65× MAGNIFICATION · ESC TO CLOSE</p>
+</div>
+
+<div class="size-modal-backdrop" id="size-guide-backdrop"></div>
+<div class="size-modal" id="size-guide-modal" role="dialog" aria-modal="true" aria-labelledby="size-modal-title" hidden>
+    <div class="size-modal-panel">
+        <div class="size-modal-head">
+            <div>
+                <p class="eyebrow">DROP 001 · SIZING REFERENCE</p>
+                <h2 id="size-modal-title">GARMENT SIZE GUIDE</h2>
+            </div>
+            <button type="button" class="quick-view-close" id="size-modal-close" aria-label="Close size guide">×</button>
+        </div>
+        <p class="size-modal-note" id="size-modal-fit">
+            Available preview sizes are S, M, L, and XL. Exact garment measurements are coming soon and will be verified prior to release.
+        </p>
+        <table class="size-guide-table" aria-label="Garment size measurements status">
+            <thead>
+                <tr>
+                    <th>Size</th>
+                    <th>Chest</th>
+                    <th>Length</th>
+                    <th>Shoulder</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>S</td><td>Coming soon</td><td>Coming soon</td><td>Coming soon</td></tr>
+                <tr><td>M</td><td>Coming soon</td><td>Coming soon</td><td>Coming soon</td></tr>
+                <tr><td>L</td><td>Coming soon</td><td>Coming soon</td><td>Coming soon</td></tr>
+                <tr><td>XL</td><td>Coming soon</td><td>Coming soon</td><td>Coming soon</td></tr>
+            </tbody>
+        </table>
+        <div class="fit-recommender-box">
+            <h3>FIT PREFERENCE RECOMMENDER</h3>
+            <div class="fit-recommender-grid">
+                <div>
+                    <label for="fit-height-select">HEIGHT RANGE</label>
+                    <select id="fit-height-select">
+                        <option value="under-165">Under 165 cm (5'5")</option>
+                        <option value="165-171" selected>165 – 171 cm (5'5" – 5'7")</option>
+                        <option value="172-179">172 – 179 cm (5'8" – 5'10")</option>
+                        <option value="180-plus">180+ cm (5'11"+)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="fit-pref-select">SILHOUETTE DRAPE</label>
+                    <select id="fit-pref-select">
+                        <option value="clean">Regular Clean Fit</option>
+                        <option value="regular" selected>Balanced Studio Fit</option>
+                        <option value="relaxed">Relaxed Oversized Fit</option>
+                    </select>
+                </div>
+            </div>
+            <div class="fit-recommender-result">
+                <span>Suggested proportion: <strong id="fit-rec-size">M</strong></span>
+                <button type="button" class="btn btn-primary acct-btn-sm" id="fit-rec-apply">SELECT SIZE M</button>
+            </div>
+        </div>
+        <div class="fit-comparison-wrap">
+            <h3>DROP 001 SILHOUETTE COMPARISON</h3>
+            <table class="size-guide-table" aria-label="Drop 001 fit comparison across silhouettes">
+                <thead>
+                    <tr>
+                        <th>Piece</th>
+                        <th>Cut</th>
+                        <th>Colorway</th>
+                        <th>Specs Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>AE Core Tee</td><td>Relaxed Classic</td><td>Obsidian Black</td><td>Measurements pending</td></tr>
+                    <tr><td>Perspective Tee</td><td>Contemporary Box</td><td>Studio Cream</td><td>Measurements pending</td></tr>
+                    <tr><td>Studio Oversized</td><td>Drop-Shoulder</td><td>Washed Charcoal</td><td>Measurements pending</td></tr>
+                </tbody>
+            </table>
+            <div class="fit-faq-mini">
+                <p><strong>Should I size up for a looser look?</strong> Select "Relaxed Oversized Fit" in the recommender above or choose Studio Oversized for built-in drop-shoulder volume.</p>
+                <p><strong>When will exact cm/inch specs arrive?</strong> Verified mill measurements will be published directly in this table prior to live production dispatch.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="src/data/products.js"></script>
+<script src="src/data/promos.js"></script>
+<script src="src/services/payment.js"></script>
 <script src="js/products.js"></script>
 <script src="js/app.js"></script>
+<script type="module" src="js/account.js"></script>
 
 </body>
 </html>

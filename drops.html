@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AESTYLIA Drops — Explore DROP 001 (The First Edit) and unreleased concept design studies.">
+    <meta property="og:title" content="Drops Archive | AESTYLIA">
+    <meta property="og:description" content="Explore AESTYLIA DROP 001 — The First Edit, plus unreleased garment concept studies.">
+    <title>Drops | AESTYLIA</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<div class="page-loader" id="page-loader" aria-hidden="true">
+    <img src="assets/logos/aestylia-logo-light.svg" alt="AESTYLIA" class="page-loader-mark" width="150" height="22">
+    <div class="page-loader-bar"><span></span></div>
+</div>
+
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+<div class="announcement-bar" data-announcement>
+    <div class="announcement-track" aria-hidden="true">
+        <div class="announcement-group">
+            <span>AESTYLIA — STYLE BEYOND THE ORDINARY.</span>
+            <span class="announcement-sep">/</span>
+            <span>DISCOVER DROP 001 — THE FIRST EDIT.</span>
+            <span class="announcement-sep">/</span>
+            <span>DESIGNED FOR YOUR EVERYDAY EXPRESSION.</span>
+            <span class="announcement-sep">/</span>
+        </div>
+        <div class="announcement-group">
+            <span>AESTYLIA — STYLE BEYOND THE ORDINARY.</span>
+            <span class="announcement-sep">/</span>
+            <span>DISCOVER DROP 001 — THE FIRST EDIT.</span>
+            <span class="announcement-sep">/</span>
+            <span>DESIGNED FOR YOUR EVERYDAY EXPRESSION.</span>
+            <span class="announcement-sep">/</span>
+        </div>
+    </div>
+</div>
+
+<header class="site-header site-header--overlay">
+    <div class="navbar">
+        <a href="index.html" class="logo" aria-label="AESTYLIA Home">
+            <img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark logo-wordmark--dark" width="154" height="20">
+            <img src="assets/logos/aestylia-logo-light.svg" alt="" class="logo-wordmark logo-wordmark--light" aria-hidden="true" width="154" height="20">
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="shop.html">SHOP</a>
+            <a href="drops.html" aria-current="page">DROPS</a>
+            <a href="lookbook.html">LOOKBOOK</a>
+            <a href="journal.html">JOURNAL</a>
+            <a href="about.html">ABOUT</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button type="button" class="search-trigger" data-search-open aria-label="Search collection" aria-expanded="false" aria-controls="search-overlay">
+                <svg class="search-trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-3.5-3.5"/>
+                </svg>
+                <span class="search-trigger-label">SEARCH</span>
+            </button>
+            <button type="button" class="wishlist-header-btn" data-wishlist-open aria-label="Open wishlist drawer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M12 20.4s-7-4.5-9.2-8.7C1 8.3 2.8 4.5 6.8 4.5c2.1 0 3.9 1.1 5.2 2.8 1.3-1.7 3.1-2.8 5.2-2.8 4 0 5.8 3.8 4 7.2-2.2 4.2-9.2 8.7-9.2 8.7Z"/>
+                </svg>
+                <span class="wishlist-count-badge" data-wishlist-count>0</span>
+            </button>
+            <a href="login.html" class="account-link" data-account-link aria-label="Sign in to AESTYLIA account">
+                <svg class="account-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M5 20a7 7 0 0 1 14 0"/>
+                </svg>
+                <span class="account-status-dot" aria-hidden="true"></span>
+                <span class="account-link-label" data-account-label>ACCOUNT</span>
+            </a>
+            <a href="cart.html" class="bag-link" aria-label="Shopping bag">
+                <svg class="bag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M6 7h12l1 13H5L6 7Z"/>
+                    <path d="M9 7V6a3 3 0 0 1 6 0v1"/>
+                </svg>
+                <span>BAG (<span class="bag-count-num" data-bag-count>0</span>)</span>
+            </a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <span class="nav-toggle-lines" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile navigation">
+    <div>
+        <div class="drawer-top">
+            <a href="index.html" class="logo" aria-label="AESTYLIA Home">
+                <img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
+            </a>
+            <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">×</button>
+        </div>
+        <nav class="drawer-nav" aria-label="Mobile menu links">
+            <a href="index.html">Home <span>↗</span></a>
+            <a href="shop.html">Shop <span>↗</span></a>
+            <a href="drops.html" aria-current="page">Drops <span>↗</span></a>
+            <a href="lookbook.html">Lookbook <span>↗</span></a>
+            <a href="journal.html">Journal <span>↗</span></a>
+            <a href="about.html">About <span>↗</span></a>
+            <a href="contact.html">Contact <span>↗</span></a>
+            <a href="cart.html">Bag (<span class="bag-count-num" data-bag-count>0</span>) <span>↗</span></a>
+        </nav>
+        <div class="drawer-account-section">
+            <p class="drawer-account-eyebrow">ACCOUNT</p>
+            <div class="drawer-account-links" data-drawer-account-slot></div>
+        </div>
+    </div>
+    <div class="drawer-footer">
+        <p>STYLE BEYOND THE ORDINARY.</p>
+    </div>
+</aside>
+
+<main id="main-content">
+
+    <section class="page-hero dark-surface">
+        <img src="assets/images/editorial-grid-bg.svg" alt="" class="hero-bg-grid" aria-hidden="true">
+        <div class="container">
+            <p class="eyebrow">AESTYLIA / CAPSULE RELEASES</p>
+            <h1>
+                <span class="hero-line"><span>DROP 001 —</span></span>
+                <span class="hero-line"><span><em>THE FIRST EDIT.</em></span></span>
+            </h1>
+            <p class="page-hero-lead">
+                Our foundational three-piece capsule alongside exploratory concept studies shaping the AESTYLIA wardrobe.
+            </p>
+        </div>
+    </section>
+
+    <div class="subpage-breadcrumb-bar">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html">Home</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Drops Archive</span>
+            </nav>
+        </div>
+    </div>
+
+    <section class="drops-featured-band dark-surface">
+        <div class="container">
+            <div class="drops-campaign-split reveal">
+                <div class="drops-campaign-media">
+                    <img src="assets/images/campaign-lookbook.jpg" alt="AESTYLIA Drop 001 campaign photograph in brutalist gallery" width="1600" height="900">
+                </div>
+                <div class="drops-campaign-copy">
+                    <div class="editorial-tag-row">
+                        <span class="editorial-tag">DROP 001</span>
+                        <span class="editorial-tag">ACTIVE PREVIEW</span>
+                        <span class="editorial-tag">03 SILHOUETTES</span>
+                    </div>
+                    <h2>ARCHITECTURAL<br><em>EVERYDAY WEAR.</em></h2>
+                    <p>
+                        Drop 001 establishes the core AESTYLIA uniform: Obsidian Black minimalism, framed Studio Cream graphics, and Washed Charcoal drop-shoulder proportion.
+                    </p>
+                    <dl class="drops-spec-list">
+                        <div>
+                            <dt>EDITION</dt>
+                            <dd>DROP 001 — The First Edit</dd>
+                        </div>
+                        <div>
+                            <dt>PRICE RANGE</dt>
+                            <dd class="tabular">₹799 – ₹999</dd>
+                        </div>
+                        <div>
+                            <dt>SIZES</dt>
+                            <dd>S · M · L · XL</dd>
+                        </div>
+                    </dl>
+                    <div class="drops-actions">
+                        <a href="shop.html" class="btn btn-light" data-magnetic>SHOP DROP 001 <span class="btn-arrow" aria-hidden="true">↗</span></a>
+                        <a href="lookbook.html" class="btn btn-outline-light">VIEW LOOKBOOK</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="collection" id="drop-001-pieces">
+        <div class="container">
+            <div class="section-heading reveal">
+                <div>
+                    <p class="eyebrow">RELEASED LINEUP · DROP 001</p>
+                    <h2>THE <em>THREE PIECES</em></h2>
+                </div>
+                <a href="shop.html" class="text-link">FILTER IN SHOP <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="reveal-rule" aria-hidden="true" style="margin-bottom: 36px;"></div>
+
+            <div class="products-grid" id="drops-products-grid"></div>
+        </div>
+    </section>
+
+    <section class="concept-archive-band">
+        <div class="container">
+            <div class="section-heading reveal">
+                <div>
+                    <p class="eyebrow">DESIGN STUDIO ARCHIVE</p>
+                    <h2>CONCEPT <em>EXPLORATIONS</em></h2>
+                </div>
+                <span class="editorial-tag">NOT AVAILABLE FOR PURCHASE</span>
+            </div>
+            <div class="reveal-rule" aria-hidden="true" style="margin-bottom: 36px;"></div>
+
+            <div class="concept-split reveal" id="concept-archive-grid"></div>
+
+            <div class="drops-archive-ledger reveal">
+                <div class="ledger-head">
+                    <p class="eyebrow">RELEASE LEDGER</p>
+                    <h3>TRANSPARENT CAPSULE STATUS</h3>
+                </div>
+                <div class="ledger-rows">
+                    <div class="ledger-row">
+                        <span class="ledger-code">DROP 001</span>
+                        <span class="ledger-title">The First Edit — Core Tee, Perspective Tee, Studio Oversized</span>
+                        <span class="ledger-status is-live">AVAILABLE IN PREVIEW</span>
+                    </div>
+                    <div class="ledger-row">
+                        <span class="ledger-code">CONCEPT 01</span>
+                        <span class="ledger-title">AESTYLIA Hoodie Concept — Heavyweight Fleece Study</span>
+                        <span class="ledger-status">CONCEPT ONLY · UNRELEASED</span>
+                    </div>
+                    <div class="ledger-row">
+                        <span class="ledger-code">DROP 002</span>
+                        <span class="ledger-title">Future Capsule Planning</span>
+                        <span class="ledger-status">NO SCHEDULED LAUNCH DATE YET</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="waitlist-strip" aria-labelledby="drops-waitlist-heading">
+        <div class="container">
+            <div class="waitlist-card reveal">
+                <div>
+                    <p class="eyebrow">UPCOMING — NOT YET RELEASED</p>
+                    <h2 id="drops-waitlist-heading">CONCEPT ARCHIVE <em>WAITLIST</em></h2>
+                    <p>
+                        Register interest for future AESTYLIA releases including the unreleased Hoodie Concept. Pricing and launch dates remain unscheduled.
+                    </p>
+                </div>
+                <form data-waitlist-form novalidate>
+                    <div class="waitlist-form-row">
+                        <label for="waitlist-email-drops" class="sr-only">Email address for Drop 002 waitlist</label>
+                        <input type="email" id="waitlist-email-drops" placeholder="Enter your email address" autocomplete="email" required>
+                        <button type="submit" class="btn btn-primary">JOIN WAITLIST <span class="btn-arrow" aria-hidden="true">↗</span></button>
+                    </div>
+                    <p class="promo-feedback" data-waitlist-feedback hidden aria-live="polite" style="margin-top:10px;"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-newsletter">
+            <div>
+                <p class="eyebrow">AESTYLIA DISPATCH</p>
+                <h2>BE PART OF THE <em>DIFFERENT.</em></h2>
+                <p class="footer-newsletter-sub">
+                    Preview newsletter interest for future drops and journal notes. Email delivery integration is not yet connected.
+                </p>
+            </div>
+            <form class="newsletter-form" data-newsletter-form novalidate>
+                <div class="newsletter-row">
+                    <label for="newsletter-email-drops" class="sr-only">Email address</label>
+                    <input type="email" id="newsletter-email-drops" name="email" placeholder="Enter your email address" autocomplete="email" required>
+                    <button type="submit" class="btn btn-primary">NOTIFY ME <span class="btn-arrow" aria-hidden="true">↗</span></button>
+                </div>
+                <label class="newsletter-consent">
+                    <input type="checkbox" name="consent" required>
+                    <span>I understand this preview validates my email locally and no mailing-list delivery service is active yet.</span>
+                </label>
+                <p class="newsletter-feedback" aria-live="polite" hidden></p>
+            </form>
+        </div>
+
+        <div class="footer-grid">
+            <div>
+                <a href="index.html" class="logo" aria-label="AESTYLIA Home">
+                    <img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
+                </a>
+                <p class="footer-brand-tagline">STYLE BEYOND THE ORDINARY.</p>
+                <p class="footer-brand-copy">
+                    Contemporary fashion and streetwear shaped around individuality, simplicity, and personal expression.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>SHOP</h3>
+                <ul>
+                    <li><a href="shop.html">All Drop 001</a></li>
+                    <li><a href="drops.html">Drops Archive</a></li>
+                    <li><a href="shop.html?category=essentials">Essentials</a></li>
+                    <li><a href="shop.html?category=graphic">Graphic Collection</a></li>
+                    <li><a href="shop.html?category=streetwear">Oversized / Streetwear</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>EDITORIAL &amp; ACCOUNT</h3>
+                <ul>
+                    <li><a href="lookbook.html">Lookbook</a></li>
+                    <li><a href="journal.html">Journal</a></li>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="account.html?tab=wishlist">Wishlist</a></li>
+                    <li><a href="cart.html">Shopping Bag</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>BRAND &amp; SUPPORT</h3>
+                <ul>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="product.html?id=core#size-guide">Size Guide</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Sign In / Join</a></li>
+                    <li><span class="footer-placeholder">Social channels — Coming soon</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 AESTYLIA. ALL RIGHTS RESERVED.</span>
+            <span>DROP 001 — CONCEPT STOREFRONT PREVIEW</span>
+        </div>
+    </div>
+</footer>
+
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+<button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+<div class="page-transition" id="page-transition" aria-hidden="true"></div>
+
+<div class="quick-view-backdrop" id="quick-view-backdrop"></div>
+<div class="quick-view" id="quick-view" role="dialog" aria-modal="true" aria-labelledby="qv-name" hidden>
+    <div class="quick-view-panel">
+        <button type="button" class="quick-view-close" id="qv-close" aria-label="Close quick view">×</button>
+        <div class="quick-view-media">
+            <img id="qv-image" src="assets/logos/aestylia-monogram.svg" alt="">
+            <div class="qv-view-toggle" id="qv-view-toggle" hidden>
+                <button type="button" class="qv-view-btn is-active" data-qv-view="0">Studio</button>
+                <button type="button" class="qv-view-btn" data-qv-view="1">Concept</button>
+            </div>
+        </div>
+        <div class="quick-view-info">
+            <p class="eyebrow" id="qv-category"></p>
+            <h3 id="qv-name"></h3>
+            <p class="quick-view-price" id="qv-price"></p>
+            <p class="quick-view-desc" id="qv-desc"></p>
+            <div>
+                <p class="qv-size-label">SELECT SIZE</p>
+                <div class="qv-sizes" id="qv-sizes"></div>
+            </div>
+            <p class="qv-message" id="qv-message" aria-live="polite"></p>
+            <div class="quick-view-actions">
+                <button type="button" class="btn btn-primary" id="qv-add">ADD TO BAG</button>
+                <button type="button" class="qv-wishlist-btn" id="qv-wishlist" aria-pressed="false" aria-label="Save to wishlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20.4s-7-4.5-9.2-8.7C1 8.3 2.8 4.5 6.8 4.5c2.1 0 3.9 1.1 5.2 2.8 1.3-1.7 3.1-2.8 5.2-2.8 4 0 5.8 3.8 4 7.2-2.2 4.2-9.2 8.7-9.2 8.7Z"/></svg>
+                </button>
+                <a href="#" class="btn btn-outline-dark" id="qv-view">VIEW DETAILS</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="src/data/products.js"></script>
+<script src="src/data/promos.js"></script>
+<script src="src/services/payment.js"></script>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script type="module" src="js/account.js"></script>
+
+</body>
+</html>

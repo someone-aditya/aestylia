@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 128" role="img" aria-label="AESTYLIA — STYLE BEYOND THE ORDINARY.">
+  <g fill="#EAE5DC">
+    <!-- Top Architectural AE Monogram -->
+    <g transform="translate(136, 10)">
+      <rect x="0" y="0" width="48" height="48" fill="none" stroke="#EAE5DC" stroke-width="1.6"/>
+      <path fill-rule="evenodd" d="M9.5,37 L16.8,11 L20.8,11 L28.1,37 L24.3,37 L22.0,28.5 L15.6,28.5 L13.3,37 Z M16.4,25.2 L21.2,25.2 L18.8,16.2 Z"/>
+      <path d="M31.0,11 H39.6 V14.2 H34.4 V22.2 H38.8 V25.3 H34.4 V33.8 H40.0 V37 H31.0 Z"/>
+    </g>
+
+    <!-- Primary Wordmark Centered -->
+    <text x="160" y="88" text-anchor="middle" fill="#EAE5DC" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="10">AESTYLIA</text>
+    <line x1="60" y1="98" x2="260" y2="98" stroke="#EAE5DC" stroke-opacity="0.24" stroke-width="1"/>
+    <text x="160" y="114" text-anchor="middle" fill="#C7C3BA" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="600" letter-spacing="3.4">STYLE BEYOND THE ORDINARY.</text>
+  </g>
+</svg>

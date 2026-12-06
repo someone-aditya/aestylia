@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AESTYLIA">
   <rect width="64" height="64" fill="#11110F"/>
-  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#F0EEE8" stroke-opacity="0.22" stroke-width="1"/>
-  <text x="32" y="41" text-anchor="middle" fill="#F0EEE8" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="28" letter-spacing="-1">AE</text>
+  <rect x="6" y="6" width="52" height="52" fill="none" stroke="#F0EEE8" stroke-opacity="0.72" stroke-width="1.6"/>
+  <g fill="#F0EEE8">
+    <path fill-rule="evenodd" d="M13,47 L21.2,17 L25.2,17 L33.4,47 L29.2,47 L26.5,37.4 L19.9,37.4 L17.2,47 Z M20.8,34.0 L25.6,34.0 L23.2,23.6 Z"/>
+    <path d="M36.8,17 H51.2 V20.6 H40.8 V30.1 H49.6 V33.6 H40.8 V43.4 H51.6 V47 H36.8 Z"/>
+  </g>
 </svg>

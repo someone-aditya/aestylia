@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Our Story — Discover the identity, philosophy, and values behind AESTYLIA. Style Beyond the Ordinary.">
+    <meta property="og:title" content="Our Story | AESTYLIA">
+    <meta property="og:description" content="Style beyond the ordinary. A modern clothing identity shaped for personal perspective and confident everyday wear.">
     <title>Our Story | AESTYLIA</title>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="style.css">
@@ -13,7 +15,7 @@
 <a href="#main-content" class="skip-link">Skip to content</a>
 
 <div class="page-loader" id="page-loader" aria-hidden="true">
-    <p class="page-loader-mark">AESTYLIA</p>
+    <img src="assets/logos/aestylia-logo-light.svg" alt="AESTYLIA" class="page-loader-mark" width="150" height="22">
     <div class="page-loader-bar"><span></span></div>
 </div>
 
@@ -23,37 +25,66 @@
     <div class="announcement-track" aria-hidden="true">
         <div class="announcement-group">
             <span>AESTYLIA — STYLE BEYOND THE ORDINARY.</span>
-            <span class="announcement-dot">●</span>
+            <span class="announcement-sep">/</span>
             <span>DISCOVER THE LATEST COLLECTION.</span>
-            <span class="announcement-dot">●</span>
+            <span class="announcement-sep">/</span>
             <span>DESIGNED FOR YOUR EVERYDAY EXPRESSION.</span>
-            <span class="announcement-dot">●</span>
+            <span class="announcement-sep">/</span>
         </div>
         <div class="announcement-group">
             <span>AESTYLIA — STYLE BEYOND THE ORDINARY.</span>
-            <span class="announcement-dot">●</span>
+            <span class="announcement-sep">/</span>
             <span>DISCOVER THE LATEST COLLECTION.</span>
-            <span class="announcement-dot">●</span>
+            <span class="announcement-sep">/</span>
             <span>DESIGNED FOR YOUR EVERYDAY EXPRESSION.</span>
-            <span class="announcement-dot">●</span>
+            <span class="announcement-sep">/</span>
         </div>
     </div>
 </div>
 
-<header class="site-header">
+<header class="site-header site-header--overlay">
     <div class="navbar">
-        <a href="index.html" class="logo">AESTYLIA<span>®</span></a>
+        <a href="index.html" class="logo" aria-label="AESTYLIA Home">
+            <img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark logo-wordmark--dark" width="154" height="20">
+            <img src="assets/logos/aestylia-logo-light.svg" alt="" class="logo-wordmark logo-wordmark--light" aria-hidden="true" width="154" height="20">
+        </a>
 
         <nav class="nav-links" aria-label="Main navigation">
-            <a href="index.html">HOME</a>
             <a href="shop.html">SHOP</a>
-            <a href="about.html" aria-current="page">OUR STORY</a>
-            <a href="contact.html">CONTACT</a>
+            <a href="drops.html">DROPS</a>
+            <a href="lookbook.html">LOOKBOOK</a>
+            <a href="journal.html">JOURNAL</a>
+            <a href="about.html" aria-current="page">ABOUT</a>
         </nav>
 
         <div class="nav-actions">
+            <button type="button" class="search-trigger" data-search-open aria-label="Search collection" aria-expanded="false" aria-controls="search-overlay">
+                <svg class="search-trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-3.5-3.5"/>
+                </svg>
+                <span class="search-trigger-label">SEARCH</span>
+            </button>
+            <button type="button" class="wishlist-header-btn" data-wishlist-open aria-label="Open wishlist drawer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M12 20.4s-7-4.5-9.2-8.7C1 8.3 2.8 4.5 6.8 4.5c2.1 0 3.9 1.1 5.2 2.8 1.3-1.7 3.1-2.8 5.2-2.8 4 0 5.8 3.8 4 7.2-2.2 4.2-9.2 8.7-9.2 8.7Z"/>
+                </svg>
+                <span class="wishlist-count-badge" data-wishlist-count>0</span>
+            </button>
+            <a href="login.html" class="account-link" data-account-link aria-label="Sign in to AESTYLIA account">
+                <svg class="account-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M5 20a7 7 0 0 1 14 0"/>
+                </svg>
+                <span class="account-status-dot" aria-hidden="true"></span>
+                <span class="account-link-label" data-account-label>ACCOUNT</span>
+            </a>
             <a href="cart.html" class="bag-link" aria-label="Shopping bag">
-                BAG (<span data-bag-count>0</span>)
+                <svg class="bag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M6 7h12l1 13H5L6 7Z"/>
+                    <path d="M9 7V6a3 3 0 0 1 6 0v1"/>
+                </svg>
+                <span>BAG (<span class="bag-count-num" data-bag-count>0</span>)</span>
             </a>
             <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
                 <span class="nav-toggle-lines" aria-hidden="true">
@@ -69,16 +100,25 @@
 <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile navigation">
     <div>
         <div class="drawer-top">
-            <a href="index.html" class="logo">AESTYLIA<span>®</span></a>
+            <a href="index.html" class="logo" aria-label="AESTYLIA Home">
+                <img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
+            </a>
             <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">×</button>
         </div>
         <nav class="drawer-nav" aria-label="Mobile menu links">
             <a href="index.html">Home <span>↗</span></a>
             <a href="shop.html">Shop <span>↗</span></a>
-            <a href="about.html" aria-current="page">Our Story <span>↗</span></a>
+            <a href="drops.html">Drops <span>↗</span></a>
+            <a href="lookbook.html">Lookbook <span>↗</span></a>
+            <a href="journal.html">Journal <span>↗</span></a>
+            <a href="about.html" aria-current="page">About <span>↗</span></a>
             <a href="contact.html">Contact <span>↗</span></a>
-            <a href="cart.html">Bag (<span data-bag-count>0</span>) <span>↗</span></a>
+            <a href="cart.html">Bag (<span class="bag-count-num" data-bag-count>0</span>) <span>↗</span></a>
         </nav>
+        <div class="drawer-account-section">
+            <p class="drawer-account-eyebrow">ACCOUNT</p>
+            <div class="drawer-account-links" data-drawer-account-slot></div>
+        </div>
     </div>
     <div class="drawer-footer">
         <p>STYLE BEYOND THE ORDINARY.</p>
@@ -88,11 +128,12 @@
 <main id="main-content">
 
     <section class="page-hero dark-surface">
+        <img src="assets/images/editorial-grid-bg.svg" alt="" class="hero-bg-grid" aria-hidden="true">
         <div class="container">
             <p class="eyebrow">AESTYLIA / OUR IDENTITY</p>
             <h1>
-                MORE THAN<br>
-                <em>JUST STYLE.</em>
+                <span class="hero-line"><span>MORE THAN</span></span>
+                <span class="hero-line"><span><em>JUST STYLE.</em></span></span>
             </h1>
             <p class="page-hero-lead">
                 Style beyond the ordinary. A modern clothing identity shaped for personal perspective and confident everyday wear.
@@ -100,23 +141,43 @@
         </div>
     </section>
 
+    <div class="subpage-breadcrumb-bar">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html">Home</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">About AESTYLIA</span>
+            </nav>
+        </div>
+    </div>
+
     <section class="story-band">
-        <div class="container story-grid reveal">
-            <div>
-                <p class="eyebrow">01 — BRAND INTRODUCTION</p>
-                <h2>
-                    BE YOUR OWN<br>
-                    <em>REFERENCE.</em>
-                </h2>
+        <div class="container about-editorial-split reveal">
+            <div class="about-plate">
+                <div class="about-plate-frame">
+                    <img src="assets/images/about-lookbook.jpg" alt="AESTYLIA Drop 001 lookbook portrait against textured limestone studio wall" width="900" height="1200" loading="lazy">
+                </div>
+                <div class="about-plate-caption">
+                    <span>AESTYLIA® · DROP 001</span>
+                    <span>LOOKBOOK ARCHIVE</span>
+                </div>
             </div>
 
-            <div class="story-copy">
-                <p>
-                    Style is personal. Expression is individual. AESTYLIA exists beyond the ordinary.
-                </p>
-                <p>
-                    AESTYLIA is built around a simple conviction: what you wear should never feel dictated by a single rulebook. Between clean everyday essentials and expressive streetwear silhouettes, our pieces are designed to leave room for your own mood, posture, and perspective.
-                </p>
+            <div>
+                <p class="eyebrow">01 — BRAND IDENTITY</p>
+                <h2 style="font-size: clamp(32px, 4.4vw, 54px); font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; margin: 16px 0 24px;">
+                    BE YOUR OWN<br>
+                    <em style="font-family: var(--font-serif); font-style: italic;">REFERENCE.</em>
+                </h2>
+                <div class="story-copy">
+                    <p>
+                        AESTYLIA is built around individuality, creativity and a different perspective on everyday style.
+                    </p>
+                    <p>
+                        What you wear should never feel dictated by a single rulebook. Between clean everyday essentials and expressive streetwear silhouettes, each piece leaves room for your own mood, posture, and perspective.
+                    </p>
+                </div>
+                <img src="assets/images/brand-identity-graphic.svg" alt="AESTYLIA AE monogram — Style Beyond the Ordinary" style="width: min(320px, 100%); height: auto; margin-top: 32px;" width="420" height="140">
             </div>
         </div>
     </section>
@@ -146,6 +207,7 @@
     <section class="values-section">
         <div class="container reveal">
             <p class="eyebrow">03 — CORE VALUES</p>
+            <div class="reveal-rule" aria-hidden="true" style="margin-top: 20px;"></div>
             <div class="values-grid">
                 <article class="value-card">
                     <span class="value-num">01</span>
@@ -168,14 +230,102 @@
         </div>
     </section>
 
-    <section class="manifesto dark-surface">
+    <section class="brand-guide-section" id="brand-identity-guide" aria-labelledby="brand-guide-heading">
         <div class="container reveal">
+            <p class="eyebrow">04 — VISUAL IDENTITY SYSTEM</p>
+            <h2 id="brand-guide-heading" style="font-size: clamp(30px, 4vw, 48px); font-weight: 500; margin-top: 10px;">
+                MONOGRAM, PACKAGING &amp; <em style="font-family: var(--font-serif); font-style: italic;">GUIDELINES.</em>
+            </h2>
+
+            <div class="brand-polarity-grid">
+                <div class="brand-polarity-tile brand-polarity-tile--light">
+                    <img src="assets/logos/aestylia-logo-secondary-dark.svg" alt="AESTYLIA positive stacked emblem on parchment">
+                    <p class="eyebrow">01 · POSITIVE POLARITY (#0D0D0D ON #F6F5F2)</p>
+                </div>
+                <div class="brand-polarity-tile brand-polarity-tile--dark">
+                    <img src="assets/logos/aestylia-logo-secondary-light.svg" alt="AESTYLIA negative stacked emblem on obsidian">
+                    <p class="eyebrow" style="color: #C7C3BA;">02 · NEGATIVE POLARITY (#EAE5DC ON #0D0D0D)</p>
+                </div>
+            </div>
+
+            <div class="brand-clearspace-box">
+                <div>
+                    <p class="eyebrow">CLEAR SPACE &amp; MINIMUM SCALE</p>
+                    <h3 style="font-size: 20px; font-weight: 600; margin: 8px 0;">PROTECTED FRAME GEOMETRY</h3>
+                    <p style="font-size: 14px; color: var(--charcoal); line-height: 1.75;">
+                        Maintain a minimum clear-space margin equal to 1× the height of the framed AE monogram box on all four sides. Digital wordmarks should never scale below 110px wide; physical woven labels retain a minimum 24mm height.
+                    </p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="assets/logos/aestylia-hangtag-mailer.svg" alt="AESTYLIA swing hangtag and apparel mailer packaging specification" style="max-width: 100%; height: auto; border: 1px solid var(--line-strong);">
+                </div>
+            </div>
+
+            <div class="brand-palette-grid">
+                <div class="brand-swatch">
+                    <div class="brand-swatch-chip" style="background: #F6F5F2;"></div>
+                    <div class="brand-swatch-info">
+                        <strong>ARCHIVAL BONE</strong>
+                        <span>#F6F5F2 · Primary Canvas</span>
+                    </div>
+                </div>
+                <div class="brand-swatch">
+                    <div class="brand-swatch-chip" style="background: #EAE5DC;"></div>
+                    <div class="brand-swatch-info">
+                        <strong>WARM TRAVERTINE</strong>
+                        <span>#EAE5DC · Editorial Band</span>
+                    </div>
+                </div>
+                <div class="brand-swatch">
+                    <div class="brand-swatch-chip" style="background: #0D0D0D;"></div>
+                    <div class="brand-swatch-info">
+                        <strong>OBSIDIAN VOID</strong>
+                        <span>#0D0D0D · Primary Ink</span>
+                    </div>
+                </div>
+                <div class="brand-swatch">
+                    <div class="brand-swatch-chip" style="background: #6E6A63;"></div>
+                    <div class="brand-swatch-info">
+                        <strong>RAW CONCRETE</strong>
+                        <span>#6E6A63 · Muted Metadata</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="brand-dodont-grid">
+                <div class="brand-dodont-card">
+                    <h4>DO · SYSTEM STANDARDS</h4>
+                    <ul>
+                        <li>Preserve crisp hairline contrast between Obsidian (#0D0D0D) and Archival Bone (#F6F5F2).</li>
+                        <li>Always include the trailing period in “STYLE BEYOND THE ORDINARY.”</li>
+                        <li>Pair Syne display statements with Cormorant Garamond italic contrast and Plus Jakarta Sans specs.</li>
+                    </ul>
+                </div>
+                <div class="brand-dodont-card">
+                    <h4>DON'T · PROHIBITED MUTATIONS</h4>
+                    <ul>
+                        <li>Never apply drop-shadows, neon gradients, or skewed stretches to the AE monogram or wordmark.</li>
+                        <li>Never add unverified fabric GSM claims, inflated MRPs, or fake urgency badges alongside the label.</li>
+                        <li>Never place light marks directly on Warm Travertine without high-contrast framing.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="manifesto dark-surface">
+        <img src="assets/images/editorial-grid-bg.svg" alt="" class="hero-bg-grid" aria-hidden="true">
+        <div class="container reveal">
+            <img src="assets/logos/aestylia-logo-secondary-light.svg" alt="AESTYLIA® — Style Beyond the Ordinary" class="manifesto-logo" width="180" height="60">
             <p class="eyebrow">AESTYLIA® — DROP 001</p>
-            <h2>
+            <h2 data-scroll-drift="8">
                 STYLE BEYOND<br>
                 <em>THE ORDINARY.</em>
             </h2>
-            <a href="shop.html" class="btn btn-outline-light">EXPLORE THE COLLECTION ↗</a>
+            <div class="manifesto-actions">
+                <a href="shop.html" class="btn btn-light" data-magnetic>EXPLORE THE COLLECTION <span class="btn-arrow" aria-hidden="true">↗</span></a>
+                <a href="lookbook.html" class="btn btn-outline-light">VIEW LOOKBOOK</a>
+            </div>
         </div>
     </section>
 
@@ -183,9 +333,33 @@
 
 <footer class="site-footer">
     <div class="container">
+        <div class="footer-newsletter">
+            <div>
+                <p class="eyebrow">AESTYLIA DISPATCH</p>
+                <h2>BE PART OF THE <em>DIFFERENT.</em></h2>
+                <p class="footer-newsletter-sub">
+                    Preview newsletter interest for future drops and journal notes. Email delivery integration is not yet connected.
+                </p>
+            </div>
+            <form class="newsletter-form" data-newsletter-form novalidate>
+                <div class="newsletter-row">
+                    <label for="newsletter-email-about" class="sr-only">Email address</label>
+                    <input type="email" id="newsletter-email-about" name="email" placeholder="Enter your email address" autocomplete="email" required>
+                    <button type="submit" class="btn btn-primary">NOTIFY ME <span class="btn-arrow" aria-hidden="true">↗</span></button>
+                </div>
+                <label class="newsletter-consent">
+                    <input type="checkbox" name="consent" required>
+                    <span>I understand this preview validates my email locally and no mailing-list delivery service is active yet.</span>
+                </label>
+                <p class="newsletter-feedback" aria-live="polite" hidden></p>
+            </form>
+        </div>
+
         <div class="footer-grid">
             <div>
-                <a href="index.html" class="logo">AESTYLIA<span>®</span></a>
+                <a href="index.html" class="logo" aria-label="AESTYLIA Home">
+                    <img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
+                </a>
                 <p class="footer-brand-tagline">STYLE BEYOND THE ORDINARY.</p>
                 <p class="footer-brand-copy">
                     Contemporary fashion and streetwear shaped around individuality, simplicity, and personal expression.
@@ -195,28 +369,32 @@
             <div class="footer-col">
                 <h3>SHOP</h3>
                 <ul>
-                    <li><a href="shop.html">All Products</a></li>
+                    <li><a href="shop.html">All Drop 001</a></li>
+                    <li><a href="drops.html">Drops Archive</a></li>
                     <li><a href="shop.html?category=essentials">Essentials</a></li>
                     <li><a href="shop.html?category=graphic">Graphic Collection</a></li>
-                    <li><a href="shop.html?category=streetwear">Streetwear</a></li>
+                    <li><a href="shop.html?category=streetwear">Oversized / Streetwear</a></li>
                 </ul>
             </div>
 
             <div class="footer-col">
-                <h3>BRAND</h3>
+                <h3>EDITORIAL &amp; ACCOUNT</h3>
                 <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">Our Story</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-col">
-                <h3>SUPPORT &amp; SOCIAL</h3>
-                <ul>
+                    <li><a href="lookbook.html">Lookbook</a></li>
+                    <li><a href="journal.html">Journal</a></li>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="account.html?tab=wishlist">Wishlist</a></li>
                     <li><a href="cart.html">Shopping Bag</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>BRAND &amp; SUPPORT</h3>
+                <ul>
+                    <li><a href="about.html">Our Story</a></li>
                     <li><a href="product.html?id=core#size-guide">Size Guide</a></li>
-                    <li><a href="contact.html">Inquiries (Preview)</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Sign In / Join</a></li>
                     <li><span class="footer-placeholder">Social channels — Coming soon</span></li>
                 </ul>
             </div>
@@ -233,8 +411,12 @@
 <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
 <div class="page-transition" id="page-transition" aria-hidden="true"></div>
 
+<script src="src/data/products.js"></script>
+<script src="src/data/promos.js"></script>
+<script src="src/services/payment.js"></script>
 <script src="js/products.js"></script>
 <script src="js/app.js"></script>
+<script type="module" src="js/account.js"></script>
 
 </body>
 </html>
