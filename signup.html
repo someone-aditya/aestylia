@@ -128,10 +128,10 @@
 
 <main id="main-content" class="auth-page">
     <div class="auth-split">
-        <aside class="auth-editorial-panel" aria-label="AESTYLIA Brand Values">
+        <aside class="auth-editorial-panel auth-editorial-panel--enhanced" aria-label="AESTYLIA Brand Values">
             <div>
                 <p class="eyebrow">AESTYLIA · DROP 001 MEMBERSHIP</p>
-                <img src="assets/logos/aestylia-logo-light.svg" alt="AESTYLIA" width="118" height="17" style="margin-top: 14px;">
+                <img src="assets/logos/aestylia-logo-light.svg" alt="AESTYLIA" width="128" height="18" style="margin-top: 14px;">
             </div>
 
             <div class="auth-editorial-media">
@@ -143,6 +143,11 @@
                 <p class="auth-editorial-sub">
                     Create a personal profile to curate your wishlist, keep your shopping bag across devices, and manage shipping addresses.
                 </p>
+                <div class="auth-editorial-chips" aria-hidden="true">
+                    <span class="auth-editorial-chip">VERIFIED ACCESS</span>
+                    <span class="auth-editorial-chip">ADDRESS BOOK</span>
+                    <span class="auth-editorial-chip">DROP 001</span>
+                </div>
             </div>
         </aside>
 
@@ -175,7 +180,10 @@
                         <label for="signup-password">PASSWORD</label>
                         <div class="password-wrap">
                             <input type="password" id="signup-password" name="password" placeholder="At least 8 characters" autocomplete="new-password" required>
-                            <button type="button" class="password-toggle-btn" data-toggle-password="signup-password" aria-pressed="false" aria-label="Show password">SHOW</button>
+                            <button type="button" class="password-toggle-btn" data-toggle-password="signup-password" aria-pressed="false" aria-label="Show password">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+                                <span data-pw-label>SHOW</span>
+                            </button>
                         </div>
                         <span class="field-error" id="error-signup-password" aria-live="polite"></span>
 
@@ -200,7 +208,10 @@
                         <label for="signup-confirm">CONFIRM PASSWORD</label>
                         <div class="password-wrap">
                             <input type="password" id="signup-confirm" name="confirmPassword" placeholder="Re-enter password" autocomplete="new-password" required>
-                            <button type="button" class="password-toggle-btn" data-toggle-password="signup-confirm" aria-pressed="false" aria-label="Show confirm password">SHOW</button>
+                            <button type="button" class="password-toggle-btn" data-toggle-password="signup-confirm" aria-pressed="false" aria-label="Show confirm password">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+                                <span data-pw-label>SHOW</span>
+                            </button>
                         </div>
                         <span class="field-error" id="error-signup-confirm" aria-live="polite"></span>
                     </div>
@@ -271,9 +282,13 @@
     </div>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer site-footer--signature dark-surface">
+    <div class="footer-beam-stage" aria-hidden="true">
+        <div class="footer-beam-shaft"></div>
+        <div class="footer-beam-pointer"></div>
+    </div>
     <div class="container">
-        <div class="footer-newsletter">
+        <div class="footer-newsletter footer-curtain-block">
             <div>
                 <p class="eyebrow">AESTYLIA DISPATCH</p>
                 <h2>BE PART OF THE <em>DIFFERENT.</em></h2>
@@ -285,7 +300,7 @@
                 <div class="newsletter-row">
                     <label for="newsletter-email-signup" class="sr-only">Email address</label>
                     <input type="email" id="newsletter-email-signup" name="email" placeholder="Enter your email address" autocomplete="email" required>
-                    <button type="submit" class="btn btn-primary">NOTIFY ME <span class="btn-arrow" aria-hidden="true">↗</span></button>
+                    <button type="submit" class="btn btn-primary" data-magnetic>NOTIFY ME <span class="btn-arrow" aria-hidden="true">↗</span></button>
                 </div>
                 <label class="newsletter-consent">
                     <input type="checkbox" name="consent" required>
@@ -295,15 +310,20 @@
             </form>
         </div>
 
-        <div class="footer-grid">
+        <div class="footer-grid footer-curtain-block">
             <div>
                 <a href="index.html" class="logo" aria-label="AESTYLIA Home">
-                    <img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
+                    <img src="assets/logos/aestylia-logo-light.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
                 </a>
                 <p class="footer-brand-tagline">STYLE BEYOND THE ORDINARY.</p>
                 <p class="footer-brand-copy">
-                    Contemporary fashion and streetwear shaped around individuality, simplicity, and personal expression.
+                    Contemporary fashion and luxury streetwear shaped around individuality, simplicity, and personal expression.
                 </p>
+                <div class="footer-social-row" aria-label="Brand channels">
+                    <a href="lookbook.html" class="footer-social-pill" data-magnetic>LOOKBOOK ↗</a>
+                    <a href="journal.html" class="footer-social-pill" data-magnetic>JOURNAL ↗</a>
+                    <a href="contact.html" class="footer-social-pill" data-magnetic>STUDIO CARE ↗</a>
+                </div>
             </div>
 
             <div class="footer-col">
@@ -342,9 +362,13 @@
             </div>
         </div>
 
+        <div class="footer-giant-wordmark-wrap footer-curtain-block" aria-hidden="true">
+            <span class="footer-giant-wordmark">AESTYLIA</span>
+        </div>
+
         <div class="footer-bottom">
             <span>© 2026 AESTYLIA. ALL RIGHTS RESERVED.</span>
-            <span>INR ₹ · DROP 001 CONCEPT PREVIEW</span>
+            <span>INR ₹ · STYLE BEYOND THE ORDINARY.</span>
         </div>
     </div>
 </footer>
@@ -357,6 +381,7 @@
 <script src="src/data/promos.js"></script>
 <script src="src/services/payment.js"></script>
 <script src="js/products.js"></script>
+<script src="js/components.js"></script>
 <script src="js/app.js"></script>
 <script type="module" src="js/account.js"></script>
 

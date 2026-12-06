@@ -140,47 +140,78 @@
 
 <main id="main-content">
 
-    <section class="hero dark-surface">
+    <section class="hero hero--shader dark-surface">
+        <canvas class="hero-shader-canvas" id="hero-shader-canvas" aria-hidden="true"></canvas>
         <img src="assets/images/editorial-grid-bg.svg" alt="" class="hero-bg-grid" aria-hidden="true">
+        <div class="hero-scrim" aria-hidden="true"></div>
         <div class="container hero-grid">
             <div class="hero-content">
                 <div class="hero-brand-lockup">
-                    <img src="assets/logos/aestylia-logo-light.svg" alt="AESTYLIA" class="hero-brand-mark" width="104" height="15">
-                    <span class="eyebrow">DROP 001</span>
+                    <img src="assets/logos/aestylia-logo-light.svg" alt="AESTYLIA" class="hero-brand-mark" width="126" height="17">
+                    <span class="hero-eyebrow-pill"><span class="hero-eyebrow-dot" aria-hidden="true"></span>DROP 001 · LIVE SHOWROOM</span>
                 </div>
                 <h1>
-                    <span class="hero-line"><span>STYLE BEYOND</span></span>
-                    <span class="hero-line"><span><em>THE ORDINARY.</em></span></span>
+                    <span class="hero-line"><span>ARCHITECTURAL</span></span>
+                    <span class="hero-line"><span><em>STREETWEAR.</em></span></span>
                 </h1>
                 <p class="hero-tagline">STYLE BEYOND THE ORDINARY.</p>
                 <p class="hero-description">
-                    Contemporary everyday fashion and streetwear shaped around clean essentials, graphic perspective, and individual expression.
+                    Contemporary everyday fashion and luxury streetwear shaped around clean essentials, graphic perspective, and individual expression.
                 </p>
 
                 <div class="hero-actions">
-                    <a href="shop.html" class="btn btn-light" data-magnetic>SHOP DROP 001 <span class="btn-arrow" aria-hidden="true">↗</span></a>
-                    <a href="lookbook.html" class="btn btn-outline-light" data-magnetic>EXPLORE LOOKBOOK</a>
+                    <a href="shop.html" class="btn btn-light" data-magnetic>SHOP NOW <span class="btn-arrow" aria-hidden="true">↗</span></a>
+                    <a href="#collections" class="btn btn-outline-light" data-magnetic>EXPLORE COLLECTIONS</a>
                 </div>
 
                 <div class="hero-meta-row">
-                    <span>THE FIRST EDIT</span>
+                    <span>DROP 001 — THE FIRST EDIT</span>
                     <span class="meta-sep" aria-hidden="true">·</span>
-                    <span>03 PIECES</span>
+                    <span>03 CURATED PIECES</span>
                     <span class="meta-sep" aria-hidden="true">·</span>
-                    <span>MINIMAL / GRAPHIC / STREETWEAR</span>
+                    <span>MINIMAL / GRAPHIC / OVERSIZED</span>
                 </div>
             </div>
 
             <div class="hero-visual">
-                <a href="drops.html" class="hero-plate" aria-label="Explore AESTYLIA Drop 001 capsule archive">
+                <a href="#product-rail-gallery" class="hero-plate" aria-label="Explore AESTYLIA Drop 001 interactive showroom rail">
                     <div class="hero-plate-frame">
                         <img src="assets/images/hero-editorial.webp" alt="AESTYLIA Drop 001 editorial lookbook portrait in black oversized tee" width="900" height="1200" data-parallax-img>
                     </div>
                     <div class="hero-plate-caption">
                         <span>DROP 001 · EDITORIAL CAMPAIGN</span>
-                        <span>VIEW CAPSULE ↗</span>
+                        <span>OPEN RAIL ↗</span>
                     </div>
                 </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="rail-section" id="product-rail-gallery" aria-labelledby="rail-heading">
+        <div class="container">
+            <div class="section-heading reveal">
+                <div>
+                    <p class="eyebrow">INTERACTIVE ATELIER SHOWROOM · DROP 001</p>
+                    <h2 id="rail-heading">THE <em>GARMENT RAIL</em></h2>
+                </div>
+                <p class="rail-header-note">DRAG HANGERS · HOVER OR TAP TO TURN · ARROW KEYS TO BROWSE</p>
+            </div>
+
+            <div class="rail-showroom reveal">
+                <div class="rail-bar-assembly">
+                    <div class="rail-mount-left" aria-hidden="true"></div>
+                    <div class="rail-mount-right" aria-hidden="true"></div>
+                    <div class="rail-metal-rod" aria-hidden="true">
+                        <span class="rail-rod-label">AESTYLIA® · DROP 001 RACK</span>
+                    </div>
+                    <div class="rail-track" data-rail-track role="listbox" aria-label="AESTYLIA Drop 001 garment rail"></div>
+                    <div class="rail-controls-hint">
+                        <span>03 ARCHIVAL SILHOUETTES ON RAIL</span>
+                        <span>CLICK OR PRESS ENTER TO INSPECT · F TO TURN VIEW</span>
+                    </div>
+                </div>
+
+                <div class="rail-stage" data-rail-stage aria-live="polite"></div>
             </div>
         </div>
     </section>
@@ -312,9 +343,24 @@
         </div>
     </section>
 
-    <section class="campaign-spread dark-surface" id="campaign">
-        <div class="container campaign-grid">
-            <div class="campaign-plate reveal">
+    <section class="campaign-scroll-section dark-surface" id="campaign" data-scroll-container-anim>
+        <div class="container">
+            <div class="campaign-scroll-header" data-scroll-container-header>
+                <p class="eyebrow">EDITORIAL CAMPAIGN — 01 · DROP 001</p>
+                <h2>
+                    NOT MADE TO<br>
+                    <em>BLEND IN.</em>
+                </h2>
+                <p class="campaign-scroll-lead">
+                    An expression of individuality. A different perspective on everyday luxury streetwear—shaped through calm architectural restraint, stark contrast, and deliberate silhouette.
+                </p>
+                <div class="campaign-actions" style="justify-content: center;">
+                    <a href="lookbook.html" class="btn btn-light" data-magnetic>OPEN LOOKBOOK <span class="btn-arrow" aria-hidden="true">↗</span></a>
+                    <a href="drops.html" class="text-link">VIEW DROPS ARCHIVE <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+
+            <div class="campaign-scroll-card" data-scroll-container-card>
                 <div class="campaign-plate-frame campaign-plate-frame--interactive">
                     <img src="assets/images/campaign-lookbook.jpg" alt="Two models wearing black and cream AESTYLIA streetwear tees inside raw concrete architecture" width="1200" height="900" loading="lazy">
                     <button type="button" class="hotspot-pin" style="left: 34%; top: 50%;" data-hotspot-product="core" aria-label="Inspect AE CORE TEE in frame" aria-pressed="false">+</button>
@@ -322,7 +368,7 @@
                 </div>
                 <div class="campaign-plate-caption">
                     <span>SHOP THE FRAME · CLICK + PINS</span>
-                    <span>AESTYLIA® STUDIO</span>
+                    <span>AESTYLIA® STUDIO · BRUTALIST CAMPAIGN</span>
                 </div>
                 <div class="hotspot-popover" id="campaign-hotspot-popover" hidden aria-live="polite">
                     <img src="assets/images/core-tee-editorial.jpg" alt="" class="hotspot-popover-img" id="hotspot-pop-img">
@@ -335,21 +381,6 @@
                         <button type="button" class="btn btn-light acct-btn-sm" id="hotspot-pop-add">+ QUICK ADD (M)</button>
                         <a href="product.html?id=core" class="text-link" id="hotspot-pop-link">VIEW PIECE ↗</a>
                     </div>
-                </div>
-            </div>
-
-            <div class="campaign-copy reveal" data-reveal-delay="0.1">
-                <p class="eyebrow">EDITORIAL CAMPAIGN — 01</p>
-                <h2>
-                    NOT MADE TO<br>
-                    <em>BLEND IN.</em>
-                </h2>
-                <p class="campaign-lead">
-                    An expression of individuality. A different perspective on everyday streetwear—shaped through calm restraint, stark contrast, and deliberate silhouette.
-                </p>
-                <div class="campaign-actions">
-                    <a href="lookbook.html" class="btn btn-light" data-magnetic>OPEN LOOKBOOK <span class="btn-arrow" aria-hidden="true">↗</span></a>
-                    <a href="drops.html" class="text-link">VIEW DROPS ARCHIVE <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
         </div>
@@ -366,7 +397,7 @@
             </div>
 
             <div class="collections-layout reveal">
-                <div class="collection-list" role="tablist" aria-label="DROP 001 Collections">
+                <div class="collection-list" role="tablist" aria-label="DROP 001 Collections" data-slide-tabs>
                     <button type="button" class="collection-row is-active" role="tab" aria-selected="true" data-collection-pick="core">
                         <span class="collection-row-num">01</span>
                         <span>
@@ -511,9 +542,13 @@
 
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer site-footer--signature dark-surface">
+    <div class="footer-beam-stage" aria-hidden="true">
+        <div class="footer-beam-shaft"></div>
+        <div class="footer-beam-pointer"></div>
+    </div>
     <div class="container">
-        <div class="footer-newsletter">
+        <div class="footer-newsletter footer-curtain-block">
             <div>
                 <p class="eyebrow">AESTYLIA DISPATCH</p>
                 <h2>BE PART OF THE <em>DIFFERENT.</em></h2>
@@ -525,7 +560,7 @@
                 <div class="newsletter-row">
                     <label for="newsletter-email-home" class="sr-only">Email address</label>
                     <input type="email" id="newsletter-email-home" name="email" placeholder="Enter your email address" autocomplete="email" required>
-                    <button type="submit" class="btn btn-primary">NOTIFY ME <span class="btn-arrow" aria-hidden="true">↗</span></button>
+                    <button type="submit" class="btn btn-primary" data-magnetic>NOTIFY ME <span class="btn-arrow" aria-hidden="true">↗</span></button>
                 </div>
                 <label class="newsletter-consent">
                     <input type="checkbox" name="consent" required>
@@ -535,15 +570,20 @@
             </form>
         </div>
 
-        <div class="footer-grid">
+        <div class="footer-grid footer-curtain-block">
             <div>
                 <a href="index.html" class="logo" aria-label="AESTYLIA Home">
-                    <img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
+                    <img src="assets/logos/aestylia-logo-light.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
                 </a>
                 <p class="footer-brand-tagline">STYLE BEYOND THE ORDINARY.</p>
                 <p class="footer-brand-copy">
-                    Contemporary fashion and streetwear shaped around individuality, simplicity, and personal expression.
+                    Contemporary fashion and luxury streetwear shaped around individuality, simplicity, and personal expression.
                 </p>
+                <div class="footer-social-row" aria-label="Brand channels">
+                    <a href="lookbook.html" class="footer-social-pill" data-magnetic>LOOKBOOK ↗</a>
+                    <a href="journal.html" class="footer-social-pill" data-magnetic>JOURNAL ↗</a>
+                    <a href="contact.html" class="footer-social-pill" data-magnetic>STUDIO CARE ↗</a>
+                </div>
             </div>
 
             <div class="footer-col">
@@ -582,9 +622,13 @@
             </div>
         </div>
 
+        <div class="footer-giant-wordmark-wrap footer-curtain-block" aria-hidden="true">
+            <span class="footer-giant-wordmark">AESTYLIA</span>
+        </div>
+
         <div class="footer-bottom">
             <span>© 2026 AESTYLIA. ALL RIGHTS RESERVED.</span>
-            <span>INR ₹ · DROP 001 CONCEPT PREVIEW</span>
+            <span>INR ₹ · STYLE BEYOND THE ORDINARY.</span>
         </div>
     </div>
 </footer>
@@ -629,6 +673,7 @@
 <script src="src/data/promos.js"></script>
 <script src="src/services/payment.js"></script>
 <script src="js/products.js"></script>
+<script src="js/components.js"></script>
 <script src="js/app.js"></script>
 <script type="module" src="js/account.js"></script>
 
