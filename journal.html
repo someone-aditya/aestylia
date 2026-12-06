@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="AESTYLIA Journal — Editorial essays on minimalist luxury streetwear, silhouette design, and visual identity.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AESTYLIA">
     <meta property="og:title" content="Journal | AESTYLIA">
     <meta property="og:description" content="Read AESTYLIA design essays on silhouette, identity, and contemporary streetwear.">
     <title>Journal | AESTYLIA</title>
@@ -161,12 +163,19 @@
                         <button type="button" class="filter-btn" data-journal-cat="DESIGN NOTES" aria-pressed="false">DESIGN NOTES</button>
                         <button type="button" class="filter-btn" data-journal-cat="STREETWEAR" aria-pressed="false">STREETWEAR</button>
                     </div>
-                    <p class="shop-count" id="journal-count">SHOWING 04 ESSAYS</p>
+                    <div class="journal-search-wrap">
+                        <label for="journal-search-input" class="sr-only">Search journal essays</label>
+                        <input type="search" id="journal-search-input" class="journal-search-input" placeholder="Search essays, fit, palette..." autocomplete="off">
+                    </div>
+                    <p class="shop-count" id="journal-count" aria-live="polite">SHOWING 06 ESSAYS</p>
                 </div>
 
                 <div class="journal-grid" id="journal-grid"></div>
             </div>
 
+            <div class="journal-reader-progress" id="journal-reader-progress" hidden aria-hidden="true">
+                <span class="journal-reader-progress-bar" id="journal-reader-progress-bar"></span>
+            </div>
             <article class="journal-reader" id="journal-reader-view" hidden></article>
         </div>
     </section>
@@ -212,6 +221,7 @@
                 <h3>SHOP</h3>
                 <ul>
                     <li><a href="shop.html">All Drop 001</a></li>
+                    <li><a href="style-studio.html">Style Studio Finder</a></li>
                     <li><a href="drops.html">Drops Archive</a></li>
                     <li><a href="shop.html?category=essentials">Essentials</a></li>
                     <li><a href="shop.html?category=graphic">Graphic Collection</a></li>
@@ -237,14 +247,15 @@
                     <li><a href="product.html?id=core#size-guide">Size Guide</a></li>
                     <li><a href="contact.html">Contact</a></li>
                     <li><a href="login.html">Sign In / Join</a></li>
-                    <li><span class="footer-placeholder">Social channels — Coming soon</span></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms</a></li>
                 </ul>
             </div>
         </div>
 
         <div class="footer-bottom">
             <span>© 2026 AESTYLIA. ALL RIGHTS RESERVED.</span>
-            <span>DROP 001 — CONCEPT STOREFRONT PREVIEW</span>
+            <span>INR ₹ · DROP 001 CONCEPT PREVIEW</span>
         </div>
     </div>
 </footer>

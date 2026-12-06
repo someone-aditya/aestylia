@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Manage your AESTYLIA account, saved wishlist, orders, delivery addresses, and account security.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AESTYLIA">
     <meta property="og:title" content="My Account | AESTYLIA">
     <meta property="og:description" content="Your AESTYLIA wardrobe dashboard — Style Beyond the Ordinary.">
     <title>My Account | AESTYLIA</title>
@@ -262,6 +264,19 @@
                                     <dd><button type="button" class="acct-inline-link" data-acct-jump="profile">EDIT DETAILS</button></dd>
                                 </div>
                             </dl>
+
+                            <div class="acct-activity-card" aria-label="In-site activity and notifications">
+                                <div class="acct-activity-head">
+                                    <div>
+                                        <p class="eyebrow">07 · NOTIFICATIONS &amp; ACTIVITY</p>
+                                        <h3 style="font-size:18px; margin-top:4px;">RECENT WARDROBE ACTIVITY</h3>
+                                    </div>
+                                    <button type="button" class="acct-inline-link" id="acct-activity-clear">CLEAR ALL</button>
+                                </div>
+                                <div class="acct-activity-list" id="acct-activity-list">
+                                    <p style="font-size:13px; color:var(--grey);">No recent storefront notifications or wardrobe actions recorded yet.</p>
+                                </div>
+                            </div>
                         </section>
 
                         <!-- 2. Orders Panel -->
@@ -336,6 +351,13 @@
                                             <label>EMAIL VERIFICATION</label>
                                             <p id="prof-verify-text" style="padding: 14px 0; font-size: 14px; font-weight: 500;">—</p>
                                         </div>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label class="auth-checkbox-row" for="prof-marketing-optin">
+                                            <input type="checkbox" id="prof-marketing-optin">
+                                            <span>Notify me via account dispatch preferences when Drop 002 release dates and live mailing-list updates activate.</span>
+                                        </label>
                                     </div>
 
                                     <div class="acct-form-actions">
@@ -594,6 +616,7 @@
                 <h3>SHOP</h3>
                 <ul>
                     <li><a href="shop.html">All Drop 001</a></li>
+                    <li><a href="style-studio.html">Style Studio Finder</a></li>
                     <li><a href="drops.html">Drops Archive</a></li>
                     <li><a href="shop.html?category=essentials">Essentials</a></li>
                     <li><a href="shop.html?category=graphic">Graphic Collection</a></li>
@@ -619,14 +642,15 @@
                     <li><a href="product.html?id=core#size-guide">Size Guide</a></li>
                     <li><a href="contact.html">Contact</a></li>
                     <li><a href="cart.html">Shopping Bag</a></li>
-                    <li><span class="footer-placeholder">Social channels — Coming soon</span></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms</a></li>
                 </ul>
             </div>
         </div>
 
         <div class="footer-bottom">
             <span>© 2026 AESTYLIA. ALL RIGHTS RESERVED.</span>
-            <span>DROP 001 — CONCEPT STOREFRONT PREVIEW</span>
+            <span>INR ₹ · DROP 001 CONCEPT PREVIEW</span>
         </div>
     </div>
 </footer>

@@ -239,6 +239,8 @@ window.AESTYLIA_JOURNAL_ARTICLES = [
         index: "ESSAY 01",
         category: "IDENTITY",
         categoryLabel: "Brand Philosophy",
+        author: "AESTYLIA Studio Editorial",
+        publishedDate: "March 2026",
         readTime: "3 MIN READ",
         title: "Style Beyond the Ordinary: Why Restraint Speaks Louder",
         excerpt: "Why AESTYLIA began with three considered silhouettes instead of noisy seasonal excess.",
@@ -256,6 +258,8 @@ window.AESTYLIA_JOURNAL_ARTICLES = [
         index: "ESSAY 02",
         category: "DESIGN NOTES",
         categoryLabel: "Design Notes",
+        author: "AESTYLIA Studio Editorial",
+        publishedDate: "March 2026",
         readTime: "4 MIN READ",
         title: "The Silhouette Grammar Behind Drop 001",
         excerpt: "Examining collar height, dropped shoulder geometry, and minimal typographic placement across The First Edit.",
@@ -273,6 +277,8 @@ window.AESTYLIA_JOURNAL_ARTICLES = [
         index: "ESSAY 03",
         category: "IDENTITY",
         categoryLabel: "Visual Identity",
+        author: "AESTYLIA Studio Editorial",
+        publishedDate: "March 2026",
         readTime: "3 MIN READ",
         title: "Designing the AE Monogram & Woven Garment Label",
         excerpt: "How a single geometric frame connects digital storefront interfaces to stitched collar labels.",
@@ -290,6 +296,8 @@ window.AESTYLIA_JOURNAL_ARTICLES = [
         index: "ESSAY 04",
         category: "STREETWEAR",
         categoryLabel: "Concept Study",
+        author: "AESTYLIA Studio Editorial",
+        publishedDate: "March 2026",
         readTime: "2 MIN READ",
         title: "Concept Study: Towards Future Heavyweight Outerwear",
         excerpt: "Inside our unreleased obsidian hoodie silhouette exploration and what guides future capsule releases.",
@@ -301,5 +309,44 @@ window.AESTYLIA_JOURNAL_ARTICLES = [
             "Rather than rushing unreleased prototypes into pre-orders with unverified specs, AESTYLIA shares design studies openly inside our Drops archive while keeping purchasable availability strictly limited to verified edits.",
             "As future capsules mature, confirmed fabric GSM specs, verified garment measurements, and release schedules will be published transparently."
         ]
+    },
+    {
+        slug: "minimal-vs-oversized-proportion",
+        index: "ESSAY 05",
+        category: "DESIGN NOTES",
+        categoryLabel: "Styling Guide",
+        author: "AESTYLIA Studio Editorial",
+        publishedDate: "March 2026",
+        readTime: "3 MIN READ",
+        title: "Proportion Study: Relaxed Classic vs. Drop-Shoulder Drape",
+        excerpt: "Choosing between the AE Core Tee, Perspective Tee box cut, and Studio Oversized silhouette for daily wear.",
+        coverImage: "assets/images/core-tee-editorial.jpg",
+        coverAlt: "AE Core Tee obsidian silhouette styled in studio portrait",
+        featuredProductId: "core",
+        paragraphs: [
+            "A single millimetre in shoulder drop changes how a garment interacts with trousers, jackets, and movement. Drop 001 spans three deliberate cuts so you can tune proportion intentionally rather than sizing up blindly.",
+            "Reach for the AE Core Tee when you want clean shoulder alignment that layers cleanly under structured overshirts or coats. Choose the Perspective Tee when a crisp boxy cut and architectural chest frame should anchor the outfit solo.",
+            "For effortless street volume, the Studio Oversized silhouette lowers the armhole and widens the sleeve opening, pairing naturally with wide-leg denim, pleated wool trousers, or relaxed cargos."
+        ]
+    },
+    {
+        slug: "monochrome-palette-layering",
+        index: "ESSAY 06",
+        category: "STREETWEAR",
+        categoryLabel: "Editorial Styling",
+        author: "AESTYLIA Studio Editorial",
+        publishedDate: "March 2026",
+        readTime: "3 MIN READ",
+        title: "Styling the Drop 001 Palette: Obsidian, Cream & Charcoal",
+        excerpt: "How a strict monochrome spectrum simplifies outfit building without losing visual tension.",
+        coverImage: "assets/images/perspective-tee-editorial.jpg",
+        coverAlt: "Perspective Tee in studio cream styled against dark charcoal surface",
+        featuredProductId: "graphic",
+        paragraphs: [
+            "When colour noise is stripped back to Obsidian Black (#11110F), Studio Cream (#F0EEE8), and Washed Charcoal (#3A3A37), texture and silhouette immediately take centre stage.",
+            "Pair Studio Cream beneath dark matte outerwear to create an instant architectural highlight across the torso, or wear Washed Charcoal monolithically with dark denim for an understated tonal uniform.",
+            "Each shade in Drop 001 is calibrated to coexist inside one cohesive wardrobe—meaning every piece combines effortlessly regardless of mood or setting."
+        ]
     }
 ];
+

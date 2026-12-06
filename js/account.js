@@ -130,13 +130,16 @@ function sanitizeRedirectUrl(rawUrl, fallback = 'account.html') {
         'account.html',
         'index.html',
         'shop.html',
+        'style-studio.html',
         'drops.html',
         'lookbook.html',
         'journal.html',
         'product.html',
         'cart.html',
         'about.html',
-        'contact.html'
+        'contact.html',
+        'privacy.html',
+        'terms.html'
     ];
 
     try {
@@ -2178,8 +2181,61 @@ function initAccountDashboard() {
     const profNameInput = document.getElementById('prof-name');
     const profEmailInput = document.getElementById('prof-email');
     const profPhoneInput = document.getElementById('prof-phone');
+    const profMarketingInput = document.getElementById('prof-marketing-optin');
     const profVerifyText = document.getElementById('prof-verify-text');
     const profStatusEl = document.getElementById('acct-profile-status');
+
+    function renderActivityFeed() {
+        const listEl = document.getElementById('acct-activity-list');
+        if (!listEl) return;
+        const bridge = getAppBridge();
+        const items = bridge && typeof bridge.getActivityLog === 'function' ? bridge.getActivityLog() : [];
+        if (!items.length) {
+            listEl.innerHTML = '<p style="font-size:13px; color:var(--grey);">No recent storefront notifications or wardrobe actions recorded yet.</p>';
+            return;
+        }
+        listEl.innerHTML = '';
+        items.forEach((entry) => {
+            const row = document.createElement('div');
+            row.className = 'acct-activity-item';
+            const copy = document.createElement('div');
+            const strong = document.createElement('strong');
+            strong.textContent = entry.title || 'Activity';
+            const desc = document.createElement('span');
+            desc.textContent = entry.detail ? ` — ${entry.detail}` : '';
+            const meta = document.createElement('span');
+            meta.className = 'acct-activity-meta';
+            meta.textContent = entry.timestamp || '';
+            copy.append(strong, desc, meta);
+
+            const disBtn = document.createElement('button');
+            disBtn.type = 'button';
+            disBtn.className = 'acct-activity-dismiss';
+            disBtn.setAttribute('aria-label', 'Dismiss notification');
+            disBtn.textContent = '×';
+            disBtn.addEventListener('click', () => {
+                if (bridge && typeof bridge.dismissActivityItem === 'function') {
+                    bridge.dismissActivityItem(entry.id);
+                    renderActivityFeed();
+                }
+            });
+            row.append(copy, disBtn);
+            listEl.appendChild(row);
+        });
+    }
+
+    const activityClearBtn = document.getElementById('acct-activity-clear');
+    if (activityClearBtn) {
+        activityClearBtn.addEventListener('click', () => {
+            const bridge = getAppBridge();
+            if (bridge && typeof bridge.clearActivityLog === 'function') {
+                bridge.clearActivityLog();
+                renderActivityFeed();
+                showToast('ACTIVITY CLEARED', 'Notification feed reset.');
+            }
+        });
+    }
+    window.addEventListener('aestylia:activity-changed', renderActivityFeed);
 
     if (profileForm) {
         profileForm.addEventListener('submit', async (event) => {
@@ -2189,6 +2245,7 @@ function initAccountDashboard() {
 
             const fullName = profNameInput ? profNameInput.value.trim() : '';
             const phone = profPhoneInput ? profPhoneInput.value.trim() : '';
+            const marketingOptIn = Boolean(profMarketingInput && profMarketingInput.checked);
             if (fullName.length < 1 || fullName.length > 100) {
                 setFormStatus(profStatusEl, 'Please enter your name (1–100 characters).', 'error');
                 return;
@@ -2204,16 +2261,18 @@ function initAccountDashboard() {
                 await updateProfile(currentUser, { displayName: fullName });
                 if (db && currentUser.emailVerified) {
                     const userPath = `users/${currentUser.uid}`;
-                    await ensureUserProfile(currentUser, { fullName, phone });
+                    await ensureUserProfile(currentUser, { fullName, phone, marketingOptIn });
                     try {
                         await updateDoc(doc(db, 'users', currentUser.uid), {
                             full_name: fullName,
                             phone,
+                            marketing_opt_in: marketingOptIn,
                             updated_at: serverTimestamp()
                         });
                         if (currentProfile) {
                             currentProfile.full_name = fullName;
                             currentProfile.phone = phone;
+                            currentProfile.marketing_opt_in = marketingOptIn;
                         }
                     } catch (fsErr) {
                         handleFirestoreError(fsErr, OperationType.UPDATE, userPath);
@@ -2223,7 +2282,11 @@ function initAccountDashboard() {
                     firstNameEl.textContent = fullName.split(/\s+/)[0].toUpperCase();
                 }
                 updateAccountNavUI(currentUser);
-                setFormStatus(profStatusEl, 'Profile changes saved.', 'success');
+                const bridge = getAppBridge();
+                if (bridge && typeof bridge.recordActivity === 'function') {
+                    bridge.recordActivity('Profile & dispatch preferences updated', marketingOptIn ? 'Release alerts opted in' : 'Release alerts opted out');
+                }
+                setFormStatus(profStatusEl, 'Profile and dispatch preferences saved.', 'success');
                 showToast('PROFILE UPDATED', 'Your account details are up to date.');
             } catch (err) {
                 setFormStatus(profStatusEl, mapAuthError(err), 'error');
@@ -2422,9 +2485,11 @@ function initAccountDashboard() {
             const profile = await ensureUserProfile(user, { marketingOptIn: mkt });
             if (profNameInput) profNameInput.value = (profile && profile.full_name) || user.displayName || '';
             if (profPhoneInput) profPhoneInput.value = (profile && profile.phone) || '';
+            if (profMarketingInput) profMarketingInput.checked = Boolean(profile && profile.marketing_opt_in);
         } else {
             if (profNameInput) profNameInput.value = user.displayName || '';
             if (profPhoneInput) profPhoneInput.value = '';
+            if (profMarketingInput) profMarketingInput.checked = false;
         }
         if (profEmailInput) profEmailInput.value = user.email || '';
 
@@ -2434,6 +2499,7 @@ function initAccountDashboard() {
         if (bagCountEl) bagCountEl.textContent = `${totalBag} ${totalBag === 1 ? 'Item' : 'Items'}`;
 
         renderDashboardWishlist(getLocalWishlist());
+        renderActivityFeed();
         await Promise.all([renderOrders(user), loadAddresses(user)]);
     }
 

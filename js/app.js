@@ -199,6 +199,59 @@
     var PROMO_SESSION_KEY = "aestylia-active-promo";
     var WAITLIST_KEY = "aestylia-drop-waitlist";
     var LOCAL_ORDERS_KEY = "aestylia-local-orders";
+    var STYLE_PROFILE_KEY = "aestylia-style-profile";
+    var ACTIVITY_LOG_KEY = "aestylia-activity-log";
+
+    function getActivityLog() {
+        try {
+            var raw = JSON.parse(localStorage.getItem(ACTIVITY_LOG_KEY) || "[]");
+            return Array.isArray(raw) ? raw : [];
+        } catch (err) {
+            return [];
+        }
+    }
+
+    function saveActivityLog(items) {
+        try {
+            localStorage.setItem(ACTIVITY_LOG_KEY, JSON.stringify((items || []).slice(0, 20)));
+        } catch (err) {
+            // Ignore storage errors
+        }
+        window.dispatchEvent(new CustomEvent("aestylia:activity-changed", {
+            detail: { items: items || [] }
+        }));
+    }
+
+    function recordActivity(title, detail) {
+        if (!title) return;
+        var current = getActivityLog();
+        current.unshift({
+            id: "act_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+            title: String(title),
+            detail: String(detail || ""),
+            timestamp: new Date().toLocaleString("en-IN")
+        });
+        saveActivityLog(current.slice(0, 20));
+    }
+
+    function dismissActivityItem(id) {
+        var next = getActivityLog().filter(function (entry) { return entry.id !== id; });
+        saveActivityLog(next);
+        return next;
+    }
+
+    function clearActivityLog() {
+        saveActivityLog([]);
+    }
+
+    function getStyleProfile() {
+        try {
+            var raw = JSON.parse(localStorage.getItem(STYLE_PROFILE_KEY) || "null");
+            return raw && typeof raw === "object" ? raw : null;
+        } catch (err) {
+            return null;
+        }
+    }
 
     function getActivePromoCode() {
         try {
@@ -279,10 +332,12 @@
             current.splice(idx, 1);
             saved = false;
             showToast("REMOVED FROM WISHLIST", product.name);
+            recordActivity("Wishlist updated", "Removed " + product.name + " from wishlist");
         } else {
             current.push(productId);
             saved = true;
             showToast("SAVED TO WISHLIST", product.name);
+            recordActivity("Saved to wishlist", product.name + " added to your curated saves");
         }
         saveGuestWishlist(current);
         window.dispatchEvent(new CustomEvent("aestylia:wishlist-toggle", {
@@ -842,6 +897,7 @@
         updateFilterButtons();
         renderShop();
         renderRecentlyViewedSection(null);
+        renderStyleRecommendations([]);
     }
 
     /* ----------------------------------------------------------
@@ -1251,6 +1307,30 @@
             pdpWishlistBtn.setAttribute("data-wishlist-id", product.id);
             refreshWishlistButtons();
         }
+        var pdpShareBtn = document.getElementById("pdp-share-btn");
+        if (pdpShareBtn) {
+            pdpShareBtn.addEventListener("click", function () {
+                var shareUrl = window.location.href;
+                if (navigator.share) {
+                    navigator.share({
+                        title: product.name + " | AESTYLIA",
+                        text: product.description,
+                        url: shareUrl
+                    }).catch(function () {
+                        // User cancelled share sheet
+                    });
+                } else if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                    navigator.clipboard.writeText(shareUrl).then(function () {
+                        showToast("PIECE LINK COPIED", product.name + " URL ready to share.");
+                    }).catch(function () {
+                        showToast("SHARE LINK READY", product.name);
+                    });
+                } else {
+                    showToast("SHARE LINK READY", product.name);
+                }
+            });
+        }
+        renderStyleRecommendations([product.id]);
         function handleProductAddToBag(triggerBtn) {
             if (!selectedSize) {
                 if (sizeGroup) sizeGroup.classList.add("has-error");
@@ -1896,6 +1976,7 @@
                         };
                     }
                 }
+                recordActivity("Order recorded", orderPayload.order_number + " · " + orderPayload.items_summary);
                 showToast("ORDER RECORDED", orderPayload.order_number);
             });
         }
@@ -3046,6 +3127,67 @@
                 );
             }).join("");
         }
+
+        renderWaitlistSavedStatus();
+    }
+
+    function renderWaitlistSavedStatus() {
+        var box = document.getElementById("waitlist-saved-status");
+        if (!box) return;
+        var list = [];
+        try {
+            list = JSON.parse(localStorage.getItem(WAITLIST_KEY) || "[]");
+            if (!Array.isArray(list)) list = [];
+        } catch (err) {
+            list = [];
+        }
+        if (!list.length) {
+            box.hidden = true;
+            box.innerHTML = "";
+            return;
+        }
+        box.hidden = false;
+        box.innerHTML =
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">' +
+            '  <span class="eyebrow">LOCAL PREVIEW WAITLIST ENTRIES (' + list.length + ")</span>" +
+            '  <button type="button" class="acct-inline-link" id="waitlist-clear-all">WITHDRAW ALL</button>' +
+            "</div>" +
+            '<div class="waitlist-saved-pills">' +
+            list.map(function (email) {
+                return (
+                    '<span class="waitlist-saved-chip">' +
+                    escapeHTML(email) +
+                    ' <button type="button" data-waitlist-remove="' + escapeHTML(email) + '" aria-label="Withdraw ' + escapeHTML(email) + ' from waitlist">×</button>' +
+                    "</span>"
+                );
+            }).join("") +
+            "</div>";
+
+        var clearBtn = document.getElementById("waitlist-clear-all");
+        if (clearBtn) {
+            clearBtn.addEventListener("click", function () {
+                try {
+                    localStorage.removeItem(WAITLIST_KEY);
+                } catch (err) {
+                    // Ignore storage error
+                }
+                renderWaitlistSavedStatus();
+                showToast("WAITLIST CLEARED", "Local preview entries removed.");
+            });
+        }
+        box.querySelectorAll("[data-waitlist-remove]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var targetEmail = btn.getAttribute("data-waitlist-remove");
+                var next = list.filter(function (e) { return e !== targetEmail; });
+                try {
+                    localStorage.setItem(WAITLIST_KEY, JSON.stringify(next));
+                } catch (err) {
+                    // Ignore storage error
+                }
+                renderWaitlistSavedStatus();
+                showToast("WAITLIST UPDATED", "Removed " + targetEmail);
+            });
+        });
     }
 
     /* ----------------------------------------------------------
@@ -3234,7 +3376,7 @@
     }
 
     /* ----------------------------------------------------------
-       JOURNAL PAGE & ARTICLE READER
+       JOURNAL PAGE: SEARCH, CATEGORY FILTERS, READING PROGRESS & RELATED
     ---------------------------------------------------------- */
     function initJournalPage() {
         var grid = document.getElementById("journal-grid");
@@ -3244,8 +3386,12 @@
 
         var articles = window.AESTYLIA_JOURNAL_ARTICLES || [];
         var catButtons = document.querySelectorAll("[data-journal-cat]");
+        var searchInput = document.getElementById("journal-search-input");
         var countEl = document.getElementById("journal-count");
+        var progressWrap = document.getElementById("journal-reader-progress");
+        var progressBar = document.getElementById("journal-reader-progress-bar");
         var activeCat = "all";
+        var searchTerm = "";
 
         function getArticleBySlug(slug) {
             for (var i = 0; i < articles.length; i++) {
@@ -3254,16 +3400,69 @@
             return null;
         }
 
+        function updateReaderScrollProgress() {
+            if (!progressWrap || !progressBar || readerView.hidden) {
+                if (progressWrap) progressWrap.hidden = true;
+                return;
+            }
+            progressWrap.hidden = false;
+            var rect = readerView.getBoundingClientRect();
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+            var scrollable = Math.max(1, readerView.offsetHeight - vh * 0.55);
+            var passed = Math.max(0, -rect.top + 80);
+            var ratio = Math.min(1, Math.max(0, passed / scrollable));
+            progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+        }
+
+        window.addEventListener("scroll", updateReaderScrollProgress, { passive: true });
+
         function renderIndex() {
+            var q = searchTerm.trim().toLowerCase();
             var list = articles.filter(function (a) {
-                return activeCat === "all" || a.category === activeCat;
+                var catMatch = activeCat === "all" || a.category === activeCat;
+                if (!catMatch) return false;
+                if (!q) return true;
+                var haystack = [
+                    a.title,
+                    a.excerpt,
+                    a.categoryLabel,
+                    a.author || "",
+                    (a.paragraphs || []).join(" ")
+                ].join(" ").toLowerCase();
+                return haystack.indexOf(q) !== -1;
             });
 
             if (countEl) {
                 countEl.textContent = "SHOWING " + String(list.length).padStart(2, "0") + (list.length === 1 ? " ESSAY" : " ESSAYS");
             }
 
+            if (!list.length) {
+                grid.innerHTML =
+                    '<div class="shop-empty" style="grid-column:1 / -1;">' +
+                    '  <p class="eyebrow">NO MATCHING ESSAYS</p>' +
+                    "  <h3>NOTHING MATCHES YOUR SEARCH.</h3>" +
+                    "  <p>Clear your keyword or topic filter to view all AESTYLIA editorial notes.</p>" +
+                    '  <button type="button" class="btn btn-primary" id="journal-reset-search">SHOW ALL ESSAYS</button>' +
+                    "</div>";
+                var rst = document.getElementById("journal-reset-search");
+                if (rst) {
+                    rst.addEventListener("click", function () {
+                        activeCat = "all";
+                        searchTerm = "";
+                        if (searchInput) searchInput.value = "";
+                        catButtons.forEach(function (b) {
+                            var isAll = b.getAttribute("data-journal-cat") === "all";
+                            b.classList.toggle("is-active", isAll);
+                            b.setAttribute("aria-pressed", isAll ? "true" : "false");
+                        });
+                        renderIndex();
+                    });
+                }
+                return;
+            }
+
             grid.innerHTML = list.map(function (art) {
+                var byline = [art.author || "AESTYLIA Studio", art.publishedDate || ""].filter(Boolean).join(" · ");
                 return (
                     '<article class="journal-card">' +
                     '  <a href="journal.html?article=' + encodeURIComponent(art.slug) + '" class="journal-card-media" data-journal-open="' + escapeHTML(art.slug) + '">' +
@@ -3275,6 +3474,7 @@
                     "      <span>" + escapeHTML(art.readTime) + "</span>" +
                     "    </div>" +
                     '    <h2><a href="journal.html?article=' + encodeURIComponent(art.slug) + '" data-journal-open="' + escapeHTML(art.slug) + '">' + escapeHTML(art.title) + "</a></h2>" +
+                    '    <p class="eyebrow" style="margin-bottom:8px; opacity:0.78;">' + escapeHTML(byline) + "</p>" +
                     "    <p>" + escapeHTML(art.excerpt) + "</p>" +
                     '    <div class="journal-card-actions">' +
                     '      <a href="journal.html?article=' + encodeURIComponent(art.slug) + '" class="text-link" data-journal-open="' + escapeHTML(art.slug) + '">READ ESSAY <span aria-hidden="true">↗</span></a>' +
@@ -3289,6 +3489,7 @@
             if (!article) {
                 indexView.hidden = false;
                 readerView.hidden = true;
+                if (progressWrap) progressWrap.hidden = true;
                 document.title = "Journal | AESTYLIA";
                 renderIndex();
                 return;
@@ -3315,6 +3516,37 @@
                 return "<p>" + escapeHTML(p) + "</p>";
             }).join("");
 
+            var relatedArticles = articles.filter(function (a) {
+                return a.slug !== article.slug;
+            }).sort(function (a, b) {
+                var aSame = a.category === article.category ? 0 : 1;
+                var bSame = b.category === article.category ? 0 : 1;
+                return aSame - bSame;
+            }).slice(0, 2);
+
+            var relatedHTML = relatedArticles.length
+                ? (
+                    '<section class="journal-related-section" id="journal-related-section" aria-label="Related essays">' +
+                    '  <p class="eyebrow">CONTINUE READING</p>' +
+                    '  <h3 style="font-size:clamp(22px, 2.5vw, 30px); margin-top:6px;">RELATED <em>ESSAYS</em></h3>' +
+                    '  <div class="journal-related-grid">' +
+                    relatedArticles.map(function (rel) {
+                        return (
+                            '<article class="journal-card">' +
+                            '  <div class="journal-card-body">' +
+                            '    <div class="journal-card-meta"><span>' + escapeHTML(rel.index + " · " + rel.categoryLabel) + "</span><span>" + escapeHTML(rel.readTime) + "</span></div>" +
+                            '    <h4 style="font-size:18px; margin-bottom:8px;"><a href="journal.html?article=' + encodeURIComponent(rel.slug) + '" data-journal-open="' + escapeHTML(rel.slug) + '">' + escapeHTML(rel.title) + "</a></h4>" +
+                            "    <p>" + escapeHTML(rel.excerpt) + "</p>" +
+                            '    <div class="journal-card-actions"><a href="journal.html?article=' + encodeURIComponent(rel.slug) + '" class="text-link" data-journal-open="' + escapeHTML(rel.slug) + '">READ ESSAY ↗</a></div>' +
+                            "  </div>" +
+                            "</article>"
+                        );
+                    }).join("") +
+                    "  </div>" +
+                    "</section>"
+                )
+                : "";
+
             readerView.innerHTML =
                 '<div class="journal-reader-back">' +
                 '  <button type="button" class="text-link" id="journal-back-btn">← BACK TO ALL ESSAYS</button>' +
@@ -3324,20 +3556,30 @@
                 "  <span>·</span>" +
                 "  <span>" + escapeHTML(article.categoryLabel) + "</span>" +
                 "  <span>·</span>" +
+                "  <span>" + escapeHTML(article.author || "AESTYLIA Studio Editorial") + "</span>" +
+                "  <span>·</span>" +
+                "  <span>" + escapeHTML(article.publishedDate || "2026") + "</span>" +
+                "  <span>·</span>" +
                 "  <span>" + escapeHTML(article.readTime) + "</span>" +
                 "</div>" +
                 "<h2>" + escapeHTML(article.title) + "</h2>" +
+                '<div class="journal-share-row">' +
+                '  <button type="button" class="btn btn-outline-dark acct-btn-sm" id="journal-copy-link">COPY ESSAY LINK</button>' +
+                '  <button type="button" class="btn btn-outline-dark acct-btn-sm" id="journal-share-btn">SHARE ESSAY ↗</button>' +
+                "</div>" +
                 '<div class="journal-reader-hero">' +
                 '  <img src="' + article.coverImage + '" alt="' + escapeHTML(article.coverAlt) + '">' +
                 "</div>" +
                 '<div class="journal-reader-layout">' +
                 '  <div class="journal-reader-body">' + paragraphsHTML + "</div>" +
                 asideHTML +
-                "</div>";
+                "</div>" +
+                relatedHTML;
 
             indexView.hidden = true;
             readerView.hidden = false;
             document.title = article.title + " | Journal | AESTYLIA";
+            updateReaderScrollProgress();
 
             var backBtn = document.getElementById("journal-back-btn");
             if (backBtn) {
@@ -3348,6 +3590,41 @@
                     showReader(null, false);
                 });
             }
+
+            var copyBtn = document.getElementById("journal-copy-link");
+            if (copyBtn) {
+                copyBtn.addEventListener("click", function () {
+                    var url = window.location.href;
+                    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                        navigator.clipboard.writeText(url).then(function () {
+                            showToast("ESSAY LINK COPIED", article.title);
+                        }).catch(function () {
+                            showToast("LINK READY", article.title);
+                        });
+                    } else {
+                        showToast("LINK READY", article.title);
+                    }
+                });
+            }
+
+            var shareBtn = document.getElementById("journal-share-btn");
+            if (shareBtn) {
+                shareBtn.addEventListener("click", function () {
+                    var url = window.location.href;
+                    if (navigator.share) {
+                        navigator.share({
+                            title: article.title + " | AESTYLIA Journal",
+                            text: article.excerpt,
+                            url: url
+                        }).catch(function () {
+                            // Cancelled
+                        });
+                    } else if (copyBtn) {
+                        copyBtn.click();
+                    }
+                });
+            }
+
             window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
         }
 
@@ -3363,9 +3640,16 @@
             });
         });
 
-        grid.addEventListener("click", function (event) {
+        if (searchInput) {
+            searchInput.addEventListener("input", function () {
+                searchTerm = searchInput.value || "";
+                renderIndex();
+            });
+        }
+
+        document.addEventListener("click", function (event) {
             if (!(event.target instanceof Element)) return;
-            var trigger = event.target.closest("[data-journal-open]");
+            var trigger = event.target.closest("#journal-page [data-journal-open]");
             if (!trigger) return;
             var slug = trigger.getAttribute("data-journal-open");
             var art = getArticleBySlug(slug);
@@ -3812,7 +4096,482 @@
                     feedback.className = "promo-feedback";
                     feedback.textContent = "Registered " + val + " in local preview waitlist. Release alerts activate once live email dispatch is connected.";
                 }
+                recordActivity("Waitlist joined", val + " added to local concept preview waitlist");
+                renderWaitlistSavedStatus();
                 form.reset();
+            });
+        });
+    }
+
+    /* ----------------------------------------------------------
+       STYLE STUDIO & PERSONALIZED RECOMMENDATIONS ENGINE
+    ---------------------------------------------------------- */
+    function computeStyleMatch(answers) {
+        var ans = answers || {};
+        var scores = { core: 0, graphic: 0, oversized: 0 };
+
+        if (ans.fit === "classic") scores.core += 3;
+        if (ans.fit === "box") scores.graphic += 3;
+        if (ans.fit === "oversized") scores.oversized += 3;
+
+        if (ans.shade === "black") scores.core += 3;
+        if (ans.shade === "cream") scores.graphic += 3;
+        if (ans.shade === "charcoal") scores.oversized += 3;
+
+        if (ans.mood === "minimal") scores.core += 2;
+        if (ans.mood === "graphic") scores.graphic += 2;
+        if (ans.mood === "street") scores.oversized += 2;
+
+        var ranked = ["core", "graphic", "oversized"].map(function (id) {
+            return { id: id, score: scores[id] };
+        }).sort(function (a, b) {
+            return b.score - a.score;
+        });
+
+        var primary = getProductById(ranked[0].id) || products[0];
+        var secondary = getProductById(ranked[1].id) || products[1] || products[0];
+        var size = ["S", "M", "L", "XL"].indexOf(ans.size) !== -1 ? ans.size : "M";
+
+        var reasons = [];
+        if (primary) {
+            if (ans.fit === "oversized" || primary.id === "oversized") {
+                reasons.push("Silhouette: " + primary.fitNote);
+            } else {
+                reasons.push("Proportion: " + primary.fitNote);
+            }
+            reasons.push("Shade Alignment: " + primary.colorLabel);
+            reasons.push("Selected Preview Size: Size " + size + " (exact cm specs pending final production)");
+        }
+
+        var lookHash = primary && primary.id === "graphic" ? "lookbook.html#spread-02" : primary && primary.id === "oversized" ? "lookbook.html#spread-03" : "lookbook.html#spread-01";
+        var essayHref = primary && primary.id === "oversized" ? "journal.html?article=minimal-vs-oversized-proportion" : "journal.html?article=monochrome-palette-layering";
+
+        return {
+            primary: primary,
+            secondary: secondary,
+            size: size,
+            reasons: reasons,
+            lookHref: lookHash,
+            essayHref: essayHref,
+            answers: {
+                fit: ans.fit || "classic",
+                shade: ans.shade || "black",
+                mood: ans.mood || "minimal",
+                size: size
+            }
+        };
+    }
+
+    function renderStyleRecommendations(excludeIds) {
+        var section = document.getElementById("rec-personalized-section");
+        var grid = document.getElementById("rec-personalized-grid");
+        var subEl = document.getElementById("rec-personalized-sub");
+        if (!section || !grid) return;
+
+        var exclude = Array.isArray(excludeIds) ? excludeIds : [];
+        var profile = getStyleProfile();
+        var wishlist = getGuestWishlist();
+        var ordered = [];
+        var reasonMap = {};
+
+        if (profile && profile.matchedId) {
+            var matchedProd = getProductById(profile.matchedId);
+            if (matchedProd && exclude.indexOf(matchedProd.id) === -1) {
+                ordered.push(matchedProd);
+                reasonMap[matchedProd.id] = "STYLE STUDIO MATCH · SIZE " + (profile.size || "M");
+            }
+            if (profile.secondaryId) {
+                var secProd = getProductById(profile.secondaryId);
+                if (secProd && exclude.indexOf(secProd.id) === -1 && ordered.indexOf(secProd) === -1) {
+                    ordered.push(secProd);
+                    reasonMap[secProd.id] = "COMPLEMENTARY PAIRING";
+                }
+            }
+            if (subEl) subEl.textContent = "Curated around your local Style Studio preference.";
+        } else if (wishlist.length) {
+            wishlist.forEach(function (wid) {
+                var wProd = getProductById(wid);
+                if (wProd && exclude.indexOf(wProd.id) === -1) {
+                    ordered.push(wProd);
+                    reasonMap[wProd.id] = "FROM YOUR WISHLIST";
+                }
+            });
+            if (subEl) subEl.textContent = "Paired from your saved Drop 001 wishlist selections.";
+        }
+
+        products.forEach(function (p) {
+            if (exclude.indexOf(p.id) !== -1 || ordered.indexOf(p) !== -1) return;
+            ordered.push(p);
+            reasonMap[p.id] = p.id === "oversized"
+                ? "DROP-SHOULDER VOLUME STUDY"
+                : p.id === "graphic"
+                    ? "ARCHITECTURAL STUDIO GRAPHIC"
+                    : "MINIMAL MONOCHROME FOUNDATION";
+        });
+
+        var finalItems = ordered.slice(0, 3);
+        if (!finalItems.length) {
+            section.hidden = true;
+            grid.innerHTML = "";
+            return;
+        }
+
+        section.hidden = false;
+        grid.innerHTML = finalItems.map(function (item, idx) {
+            return (
+                '<div class="rec-card-wrap">' +
+                '  <p class="rec-reason-note">' + escapeHTML(reasonMap[item.id] || "DROP 001 SELECTION") + "</p>" +
+                renderProductCardHTML(item, idx) +
+                "</div>"
+            );
+        }).join("");
+        refreshWishlistButtons();
+    }
+
+    function initStyleStudio() {
+        var root = document.getElementById("style-studio-page");
+        if (!root) return;
+
+        var stepIndicator = document.getElementById("studio-step-indicator");
+        var progressFill = document.getElementById("studio-progress-fill");
+        var restartBtn = document.getElementById("studio-restart-btn");
+        var clearSavedBtn = document.getElementById("studio-clear-saved");
+        var quizStage = document.getElementById("studio-quiz-stage");
+        var resultStage = document.getElementById("studio-result-stage");
+        if (!quizStage || !resultStage) return;
+
+        var questions = [
+            {
+                key: "fit",
+                eyebrow: "01 · SILHOUETTE ARCHITECTURE",
+                title: "HOW SHOULD YOUR TEE DRAPE?",
+                lead: "Choose the shoulder line and everyday silhouette proportion you reach for most.",
+                options: [
+                    { value: "classic", kicker: "TAILORED CLASSIC", title: "Relaxed Classic Fit", desc: "Clean structured shoulder for crisp everyday minimalism." },
+                    { value: "box", kicker: "CONTEMPORARY FRAME", title: "Contemporary Box Fit", desc: "Balanced boxy proportion built around chest graphic framing." },
+                    { value: "oversized", kicker: "STREETWEAR VOLUME", title: "Drop-Shoulder Oversized", desc: "Generous streetwear drape with extended sleeves and relaxed volume." }
+                ]
+            },
+            {
+                key: "shade",
+                eyebrow: "02 · MONOCHROME PALETTE",
+                title: "WHICH SHADE ANCHORS YOUR ROTATION?",
+                lead: "Drop 001 is calibrated across three foundational studio tones.",
+                options: [
+                    { value: "black", kicker: "CORE FOUNDATION", title: "Obsidian Black", desc: "Deep tonal black designed to disappear cleanly under any outer layer." },
+                    { value: "cream", kicker: "WARM CONTRAST", title: "Studio Cream", desc: "Soft editorial off-white balancing sharp black typographic linework." },
+                    { value: "charcoal", kicker: "MUTED STONE", title: "Washed Charcoal", desc: "Subtle weathered charcoal bridging deep black and concrete tones." }
+                ]
+            },
+            {
+                key: "mood",
+                eyebrow: "03 · VISUAL EXPRESSION",
+                title: "WHAT DEFINES YOUR DAILY STYLING?",
+                lead: "Select the aesthetic direction that reflects how you wear Drop 001.",
+                options: [
+                    { value: "minimal", kicker: "QUIET ESSENTIAL", title: "Minimalist Uniform", desc: "Subtle chest mark, zero noise, effortless repeat wear." },
+                    { value: "graphic", kicker: "EDITORIAL PERSPECTIVE", title: "Architectural Statement", desc: "Intentional graphic focal point worn solo or under open overshirts." },
+                    { value: "street", kicker: "PROPORTION FIRST", title: "Statement Streetwear", desc: "Volume-driven layering paired with wide-leg trousers or cargos." }
+                ]
+            },
+            {
+                key: "size",
+                eyebrow: "04 · PREVIEW SIZE",
+                title: "WHICH SIZE DO YOU TYPICALLY CHOOSE?",
+                lead: "We pre-select this preview size on your matched Drop 001 recommendation.",
+                options: [
+                    { value: "S", kicker: "SIZE 01", title: "Small (S)", desc: "Closer shoulder frame; clean length." },
+                    { value: "M", kicker: "SIZE 02", title: "Medium (M)", desc: "Standard AESTYLIA studio proportion." },
+                    { value: "L", kicker: "SIZE 03", title: "Large (L)", desc: "Relaxed room across chest and hem." },
+                    { value: "XL", kicker: "SIZE 04", title: "Extra Large (XL)", desc: "Maximum width and expressive length." }
+                ]
+            }
+        ];
+
+        var savedProfile = getStyleProfile();
+        var params = new URLSearchParams(window.location.search);
+        var urlFit = params.get("fit");
+        var urlShade = params.get("shade");
+        var urlMood = params.get("mood");
+        var urlSize = params.get("size");
+
+        var answers = {
+            fit: urlFit || (savedProfile && savedProfile.fit) || "classic",
+            shade: urlShade || (savedProfile && savedProfile.shade) || "black",
+            mood: urlMood || (savedProfile && savedProfile.mood) || "minimal",
+            size: urlSize || (savedProfile && savedProfile.size) || "M"
+        };
+        var currentStep = 0;
+
+        function renderResult(saveToStorage) {
+            var match = computeStyleMatch(answers);
+            if (!match.primary) return;
+
+            if (saveToStorage) {
+                try {
+                    localStorage.setItem(STYLE_PROFILE_KEY, JSON.stringify({
+                        fit: match.answers.fit,
+                        shade: match.answers.shade,
+                        mood: match.answers.mood,
+                        size: match.answers.size,
+                        matchedId: match.primary.id,
+                        secondaryId: match.secondary ? match.secondary.id : "core"
+                    }));
+                } catch (err) {
+                    // Ignore storage error
+                }
+                recordActivity("Style Studio match saved", match.primary.name + " (Size " + match.size + ")");
+            }
+
+            if (stepIndicator) stepIndicator.textContent = "STYLE MATCH READY";
+            if (progressFill) progressFill.style.width = "100%";
+            quizStage.hidden = true;
+            resultStage.hidden = false;
+
+            var secondaryHTML = match.secondary && match.secondary.id !== match.primary.id
+                ? (
+                    '<div class="studio-secondary-card">' +
+                    "  <div>" +
+                    '    <p class="eyebrow">COMPLEMENTARY ROTATION PIECE</p>' +
+                    '    <h3 style="font-size:18px; margin-top:4px;">' + escapeHTML(match.secondary.name) + " — " + formatPrice(match.secondary.price) + "</h3>" +
+                    '    <p style="font-size:13px; color:var(--charcoal); margin-top:4px;">' + escapeHTML(match.secondary.description) + "</p>" +
+                    "  </div>" +
+                    '  <a href="product.html?id=' + encodeURIComponent(match.secondary.id) + '" class="btn btn-outline-dark acct-btn-sm">VIEW PAIRING ↗</a>' +
+                    "</div>"
+                )
+                : "";
+
+            resultStage.innerHTML =
+                '<div class="studio-result-grid">' +
+                '  <div class="studio-result-media">' +
+                '    <img src="' + match.primary.image + '" alt="' + escapeHTML(match.primary.imageAlt) + '">' +
+                "  </div>" +
+                "  <div>" +
+                '    <p class="eyebrow">YOUR DROP 001 MATCH</p>' +
+                '    <h2 style="font-size:clamp(28px, 3.6vw, 42px); margin-top:8px;">' + escapeHTML(match.primary.name) + "</h2>" +
+                '    <p class="tabular" style="font-size:20px; font-weight:600; margin-top:6px;">' + formatPrice(match.primary.price) + "</p>" +
+                '    <p style="font-size:15px; color:var(--charcoal); margin-top:12px;">' + escapeHTML(match.primary.description) + "</p>" +
+                '    <div class="studio-result-reasons">' +
+                match.reasons.map(function (r) { return "<p>• " + escapeHTML(r) + "</p>"; }).join("") +
+                "    </div>" +
+                '    <div class="studio-result-actions">' +
+                '      <button type="button" class="btn btn-primary" id="studio-quick-add">ADD SIZE ' + escapeHTML(match.size) + " TO BAG</button>" +
+                '      <a href="product.html?id=' + encodeURIComponent(match.primary.id) + '" class="btn btn-outline-dark">VIEW PIECE DETAILS ↗</a>' +
+                '      <button type="button" class="btn btn-outline-dark acct-btn-sm" id="studio-copy-share">COPY SHARE URL</button>' +
+                "    </div>" +
+                '    <div style="display:flex; flex-wrap:wrap; gap:16px; margin-top:18px;">' +
+                '      <a href="' + match.lookHref + '" class="text-link">SEE IN LOOKBOOK ↗</a>' +
+                '      <a href="' + match.essayHref + '" class="text-link">READ STYLING ESSAY ↗</a>' +
+                "    </div>" +
+                "  </div>" +
+                "</div>" +
+                secondaryHTML;
+
+            var quickAdd = document.getElementById("studio-quick-add");
+            if (quickAdd) {
+                quickAdd.addEventListener("click", function () {
+                    if (addItemToBag(match.primary.id, match.size, 1)) {
+                        flashAddedButton(quickAdd, "ADDED ✓");
+                        if (typeof window._aestyliaOpenBagDrawer === "function") {
+                            window._aestyliaOpenBagDrawer(quickAdd);
+                        }
+                    }
+                });
+            }
+
+            var copyShare = document.getElementById("studio-copy-share");
+            if (copyShare) {
+                copyShare.addEventListener("click", function () {
+                    var shareUrl = window.location.origin + window.location.pathname +
+                        "?fit=" + encodeURIComponent(answers.fit) +
+                        "&shade=" + encodeURIComponent(answers.shade) +
+                        "&mood=" + encodeURIComponent(answers.mood) +
+                        "&size=" + encodeURIComponent(answers.size);
+                    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                        navigator.clipboard.writeText(shareUrl).then(function () {
+                            showToast("STYLE RESULT COPIED", "Shareable Style Studio URL copied.");
+                        }).catch(function () {
+                            showToast("STYLE URL READY", match.primary.name);
+                        });
+                    } else {
+                        showToast("STYLE URL READY", match.primary.name);
+                    }
+                });
+            }
+        }
+
+        function renderStep() {
+            var q = questions[currentStep];
+            if (!q) return;
+            quizStage.hidden = false;
+            resultStage.hidden = true;
+
+            var num = String(currentStep + 1).padStart(2, "0");
+            if (stepIndicator) stepIndicator.textContent = "STEP " + num + " OF 0" + questions.length;
+            if (progressFill) progressFill.style.width = (((currentStep + 1) / questions.length) * 100).toFixed(0) + "%";
+
+            var selectedVal = answers[q.key];
+            quizStage.innerHTML =
+                '<div class="studio-question-wrap">' +
+                '  <p class="eyebrow">' + escapeHTML(q.eyebrow) + "</p>" +
+                "  <h2>" + escapeHTML(q.title) + "</h2>" +
+                '  <p class="studio-question-lead">' + escapeHTML(q.lead) + "</p>" +
+                '  <div class="studio-options-grid">' +
+                q.options.map(function (opt) {
+                    var activeCls = opt.value === selectedVal ? " is-selected" : "";
+                    return (
+                        '<button type="button" class="studio-option-card' + activeCls + '" data-studio-opt="' + escapeHTML(opt.value) + '" aria-pressed="' + (opt.value === selectedVal ? "true" : "false") + '">' +
+                        '  <span class="studio-option-kicker">' + escapeHTML(opt.kicker) + "</span>" +
+                        '  <span class="studio-option-title">' + escapeHTML(opt.title) + "</span>" +
+                        '  <span class="studio-option-desc">' + escapeHTML(opt.desc) + "</span>" +
+                        "</button>"
+                    );
+                }).join("") +
+                "  </div>" +
+                '  <div class="studio-quiz-nav">' +
+                '    <button type="button" class="btn btn-outline-dark acct-btn-sm" id="studio-prev-btn"' + (currentStep === 0 ? " disabled" : "") + ">← PREVIOUS</button>" +
+                '    <div style="display:flex; gap:10px; align-items:center;">' +
+                '      <button type="button" class="acct-inline-link" id="studio-skip-btn">SKIP QUESTION</button>' +
+                '      <button type="button" class="btn btn-primary" id="studio-next-btn">' + (currentStep === questions.length - 1 ? "REVEAL MY MATCH ↗" : "CONTINUE →") + "</button>" +
+                "    </div>" +
+                "  </div>" +
+                "</div>";
+
+            quizStage.querySelectorAll("[data-studio-opt]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    answers[q.key] = btn.getAttribute("data-studio-opt") || answers[q.key];
+                    renderStep();
+                });
+            });
+
+            var prevBtn = document.getElementById("studio-prev-btn");
+            if (prevBtn) {
+                prevBtn.addEventListener("click", function () {
+                    if (currentStep > 0) {
+                        currentStep -= 1;
+                        renderStep();
+                    }
+                });
+            }
+
+            var skipBtn = document.getElementById("studio-skip-btn");
+            if (skipBtn) {
+                skipBtn.addEventListener("click", function () {
+                    if (currentStep < questions.length - 1) {
+                        currentStep += 1;
+                        renderStep();
+                    } else {
+                        renderResult(true);
+                    }
+                });
+            }
+
+            var nextBtn = document.getElementById("studio-next-btn");
+            if (nextBtn) {
+                nextBtn.addEventListener("click", function () {
+                    if (currentStep < questions.length - 1) {
+                        currentStep += 1;
+                        renderStep();
+                    } else {
+                        renderResult(true);
+                    }
+                });
+            }
+        }
+
+        if (restartBtn) {
+            restartBtn.addEventListener("click", function () {
+                currentStep = 0;
+                renderStep();
+            });
+        }
+
+        if (clearSavedBtn) {
+            clearSavedBtn.addEventListener("click", function () {
+                try {
+                    localStorage.removeItem(STYLE_PROFILE_KEY);
+                } catch (err) {
+                    // Ignore storage error
+                }
+                answers = { fit: "classic", shade: "black", mood: "minimal", size: "M" };
+                currentStep = 0;
+                renderStep();
+                showToast("PREFERENCE CLEARED", "Local Style Studio match removed.");
+            });
+        }
+
+        if (urlFit && urlShade && urlMood) {
+            renderResult(false);
+        } else {
+            renderStep();
+        }
+    }
+
+    /* ----------------------------------------------------------
+       GLOBAL IMAGE ERROR FALLBACK, BREADCRUMB SCHEMA & FOOTER ACCORDION
+    ---------------------------------------------------------- */
+    function initImageFallbacks() {
+        window.addEventListener("error", function (event) {
+            var target = event.target;
+            if (!target || target.tagName !== "IMG") return;
+            if (target.dataset.fallbackApplied === "1") return;
+            target.dataset.fallbackApplied = "1";
+            target.classList.add("is-fallback-img");
+            target.src = "assets/logos/aestylia-monogram.svg";
+        }, true);
+    }
+
+    function initBreadcrumbSchema() {
+        var nav = document.querySelector("nav.breadcrumb");
+        if (!nav || document.getElementById("aestylia-breadcrumb-schema")) return;
+        var items = [];
+        var children = nav.querySelectorAll("a, span[aria-current]");
+        children.forEach(function (node) {
+            var name = (node.textContent || "").trim();
+            if (!name || name === "/") return;
+            var entry = {
+                "@type": "ListItem",
+                "position": items.length + 1,
+                "name": name
+            };
+            if (node.tagName === "A" && node.href) {
+                entry.item = node.href;
+            }
+            items.push(entry);
+        });
+        if (!items.length) return;
+        var script = document.createElement("script");
+        script.id = "aestylia-breadcrumb-schema";
+        script.type = "application/ld+json";
+        script.textContent = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": items
+        });
+        document.head.appendChild(script);
+    }
+
+    function initFooterAccordion() {
+        var cols = document.querySelectorAll(".site-footer .footer-col");
+        if (!cols.length) return;
+        cols.forEach(function (col, idx) {
+            var heading = col.querySelector("h3");
+            var list = col.querySelector("ul");
+            if (!heading || !list || heading.querySelector(".footer-col-toggle")) return;
+            var labelText = heading.textContent.trim();
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "footer-col-toggle";
+            btn.setAttribute("aria-expanded", idx === 0 ? "true" : "false");
+            btn.innerHTML = "<span>" + escapeHTML(labelText) + '</span><span aria-hidden="true">' + (idx === 0 ? "−" : "+") + "</span>";
+            heading.classList.add("footer-heading-desktop");
+            heading.insertAdjacentElement("beforebegin", btn);
+            if (idx !== 0) col.classList.add("is-accordion-collapsed");
+            btn.addEventListener("click", function () {
+                var collapsed = col.classList.toggle("is-accordion-collapsed");
+                btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+                var ind = btn.querySelector("span:last-child");
+                if (ind) ind.textContent = collapsed ? "+" : "−";
             });
         });
     }
@@ -3868,12 +4627,20 @@
         renderProductCardHTML: renderProductCardHTML,
         escapeHTML: escapeHTML,
         showToast: showToast,
-        formatPrice: formatPrice
+        formatPrice: formatPrice,
+        recordActivity: recordActivity,
+        getActivityLog: getActivityLog,
+        dismissActivityItem: dismissActivityItem,
+        clearActivityLog: clearActivityLog,
+        getStyleProfile: getStyleProfile,
+        computeStyleMatch: computeStyleMatch
     };
 
     /* ----------------------------------------------------------
        BOOT
     ---------------------------------------------------------- */
+    initImageFallbacks();
+
     document.addEventListener("DOMContentLoaded", function () {
         initPageLoader();
         initPageTransitions();
@@ -3892,11 +4659,14 @@
         initDropsPage();
         initLookbookPage();
         initJournalPage();
+        initStyleStudio();
         initCartPage();
         initContactForm();
         initNewsletterForms();
         initWaitlistForms();
         initQuickView();
+        initBreadcrumbSchema();
+        initFooterAccordion();
         initRevealAnimations();
         refreshWishlistButtons();
     });
