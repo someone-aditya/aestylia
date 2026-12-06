@@ -227,11 +227,75 @@
                             <label class="checkout-pay-option">
                                 <input type="radio" name="co-payment-method" value="razorpay_pending">
                                 <div>
-                                    <strong>RAZORPAY ONLINE CHECKOUT (READY FOR LIVE KEY)</strong>
-                                    <span>Hooks into AESTYLIA Razorpay integration when RAZORPAY_KEY_ID is configured; falls back cleanly to order reference.</span>
+                                    <strong>CARD / RAZORPAY ONLINE CHECKOUT PREVIEW</strong>
+                                    <span>Interactive card preview UI. Online payment processing requires RAZORPAY_KEY_ID &amp; backend endpoint configuration.</span>
                                 </div>
                             </label>
                         </div>
+
+                        <div class="cc-preview-panel" id="co-card-preview-panel" hidden>
+                            <div class="cc-security-banner" id="cc-preview-status" role="status" aria-live="polite">
+                                Security Notice: Online card payment gateway is not configured yet. This interactive card form is a visual demonstration only — card numbers and CVV are never stored or submitted.
+                            </div>
+                            <div class="cc-layout">
+                                <div class="cc-scene" data-cc-scene aria-hidden="true">
+                                    <div class="cc-card">
+                                        <div class="cc-face cc-face--front">
+                                            <div class="cc-top-row">
+                                                <div class="cc-chip"></div>
+                                                <span class="cc-brand-badge" data-cc-display-brand>CARD PREVIEW</span>
+                                            </div>
+                                            <div class="cc-number-display" data-cc-display-number>••••  ••••  ••••  ••••</div>
+                                            <div class="cc-bottom-row">
+                                                <div>
+                                                    <span class="cc-label-sm">CARDHOLDER</span>
+                                                    <span class="cc-value-sm" data-cc-display-holder>AESTYLIA MEMBER</span>
+                                                </div>
+                                                <div>
+                                                    <span class="cc-label-sm">EXPIRES</span>
+                                                    <span class="cc-value-sm tabular" data-cc-display-expiry>MM/YY</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="cc-face cc-face--back">
+                                            <div class="cc-magstripe"></div>
+                                            <div class="cc-cvv-strip">
+                                                <span>CVV / CVC</span>
+                                                <span class="tabular" data-cc-display-cvv>•••</span>
+                                            </div>
+                                            <p class="cc-back-note">AESTYLIA® · VISUAL CHECKOUT PREVIEW ONLY</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="cc-form-fields">
+                                    <div class="checkout-field is-full">
+                                        <label for="cc-preview-number">CARD NUMBER (PREVIEW ONLY)</label>
+                                        <input type="text" id="cc-preview-number" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="off" data-preview-only="true">
+                                        <span class="field-error" id="cc-err-number" aria-live="polite"></span>
+                                    </div>
+                                    <div class="checkout-field is-full">
+                                        <label for="cc-preview-holder">CARDHOLDER NAME</label>
+                                        <input type="text" id="cc-preview-holder" maxlength="48" placeholder="Name on card" autocomplete="off" data-preview-only="true">
+                                        <span class="field-error" id="cc-err-holder" aria-live="polite"></span>
+                                    </div>
+                                    <div class="checkout-field">
+                                        <label for="cc-preview-expiry">EXPIRY (MM/YY)</label>
+                                        <input type="text" id="cc-preview-expiry" inputmode="numeric" maxlength="5" placeholder="MM/YY" autocomplete="off" data-preview-only="true">
+                                        <span class="field-error" id="cc-err-expiry" aria-live="polite"></span>
+                                    </div>
+                                    <div class="checkout-field">
+                                        <label for="cc-preview-cvv">SECURITY CODE (CVV)</label>
+                                        <input type="password" id="cc-preview-cvv" inputmode="numeric" maxlength="4" placeholder="•••" autocomplete="off" data-preview-only="true">
+                                        <span class="field-error" id="cc-err-cvv" aria-live="polite"></span>
+                                    </div>
+                                    <div class="is-full" style="display:flex; justify-content:flex-end;">
+                                        <button type="button" class="btn btn-outline-dark acct-btn-sm" id="cc-preview-clear">CLEAR PREVIEW FIELDS</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="checkout-step-actions">
                             <button type="button" class="btn btn-outline-dark" id="co-step3-back">← BACK</button>
                             <button type="button" class="btn btn-primary" id="co-place-order">PLACE ORDER &amp; GENERATE RECEIPT ↗</button>
@@ -339,9 +403,13 @@
     </div>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer site-footer--signature dark-surface">
+    <div class="footer-beam-stage" aria-hidden="true">
+        <div class="footer-beam-shaft"></div>
+        <div class="footer-beam-pointer"></div>
+    </div>
     <div class="container">
-        <div class="footer-newsletter">
+        <div class="footer-newsletter footer-curtain-block">
             <div>
                 <p class="eyebrow">AESTYLIA DISPATCH</p>
                 <h2>BE PART OF THE <em>DIFFERENT.</em></h2>
@@ -353,7 +421,7 @@
                 <div class="newsletter-row">
                     <label for="newsletter-email-cart" class="sr-only">Email address</label>
                     <input type="email" id="newsletter-email-cart" name="email" placeholder="Enter your email address" autocomplete="email" required>
-                    <button type="submit" class="btn btn-primary">NOTIFY ME <span class="btn-arrow" aria-hidden="true">↗</span></button>
+                    <button type="submit" class="btn btn-primary" data-magnetic>NOTIFY ME <span class="btn-arrow" aria-hidden="true">↗</span></button>
                 </div>
                 <label class="newsletter-consent">
                     <input type="checkbox" name="consent" required>
@@ -363,15 +431,20 @@
             </form>
         </div>
 
-        <div class="footer-grid">
+        <div class="footer-grid footer-curtain-block">
             <div>
                 <a href="index.html" class="logo" aria-label="AESTYLIA Home">
-                    <img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
+                    <img src="assets/logos/aestylia-logo-light.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
                 </a>
                 <p class="footer-brand-tagline">STYLE BEYOND THE ORDINARY.</p>
                 <p class="footer-brand-copy">
-                    Contemporary fashion and streetwear shaped around individuality, simplicity, and personal expression.
+                    Contemporary fashion and luxury streetwear shaped around individuality, simplicity, and personal expression.
                 </p>
+                <div class="footer-social-row" aria-label="Brand channels">
+                    <a href="lookbook.html" class="footer-social-pill" data-magnetic>LOOKBOOK ↗</a>
+                    <a href="journal.html" class="footer-social-pill" data-magnetic>JOURNAL ↗</a>
+                    <a href="contact.html" class="footer-social-pill" data-magnetic>STUDIO CARE ↗</a>
+                </div>
             </div>
 
             <div class="footer-col">
@@ -410,9 +483,13 @@
             </div>
         </div>
 
+        <div class="footer-giant-wordmark-wrap footer-curtain-block" aria-hidden="true">
+            <span class="footer-giant-wordmark">AESTYLIA</span>
+        </div>
+
         <div class="footer-bottom">
             <span>© 2026 AESTYLIA. ALL RIGHTS RESERVED.</span>
-            <span>INR ₹ · DROP 001 CONCEPT PREVIEW</span>
+            <span>INR ₹ · STYLE BEYOND THE ORDINARY.</span>
         </div>
     </div>
 </footer>
@@ -425,6 +502,7 @@
 <script src="src/data/promos.js"></script>
 <script src="src/services/payment.js"></script>
 <script src="js/products.js"></script>
+<script src="js/components.js"></script>
 <script src="js/app.js"></script>
 <script type="module" src="js/account.js"></script>
 

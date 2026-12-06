@@ -333,9 +333,13 @@
 
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer site-footer--signature dark-surface">
+    <div class="footer-beam-stage" aria-hidden="true">
+        <div class="footer-beam-shaft"></div>
+        <div class="footer-beam-pointer"></div>
+    </div>
     <div class="container">
-        <div class="footer-newsletter">
+        <div class="footer-newsletter footer-curtain-block">
             <div>
                 <p class="eyebrow">AESTYLIA DISPATCH</p>
                 <h2>BE PART OF THE <em>DIFFERENT.</em></h2>
@@ -347,7 +351,7 @@
                 <div class="newsletter-row">
                     <label for="newsletter-email-about" class="sr-only">Email address</label>
                     <input type="email" id="newsletter-email-about" name="email" placeholder="Enter your email address" autocomplete="email" required>
-                    <button type="submit" class="btn btn-primary">NOTIFY ME <span class="btn-arrow" aria-hidden="true">↗</span></button>
+                    <button type="submit" class="btn btn-primary" data-magnetic>NOTIFY ME <span class="btn-arrow" aria-hidden="true">↗</span></button>
                 </div>
                 <label class="newsletter-consent">
                     <input type="checkbox" name="consent" required>
@@ -357,15 +361,20 @@
             </form>
         </div>
 
-        <div class="footer-grid">
+        <div class="footer-grid footer-curtain-block">
             <div>
                 <a href="index.html" class="logo" aria-label="AESTYLIA Home">
-                    <img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
+                    <img src="assets/logos/aestylia-logo-light.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
                 </a>
                 <p class="footer-brand-tagline">STYLE BEYOND THE ORDINARY.</p>
                 <p class="footer-brand-copy">
-                    Contemporary fashion and streetwear shaped around individuality, simplicity, and personal expression.
+                    Contemporary fashion and luxury streetwear shaped around individuality, simplicity, and personal expression.
                 </p>
+                <div class="footer-social-row" aria-label="Brand channels">
+                    <a href="lookbook.html" class="footer-social-pill" data-magnetic>LOOKBOOK ↗</a>
+                    <a href="journal.html" class="footer-social-pill" data-magnetic>JOURNAL ↗</a>
+                    <a href="contact.html" class="footer-social-pill" data-magnetic>STUDIO CARE ↗</a>
+                </div>
             </div>
 
             <div class="footer-col">
@@ -404,9 +413,13 @@
             </div>
         </div>
 
+        <div class="footer-giant-wordmark-wrap footer-curtain-block" aria-hidden="true">
+            <span class="footer-giant-wordmark">AESTYLIA</span>
+        </div>
+
         <div class="footer-bottom">
             <span>© 2026 AESTYLIA. ALL RIGHTS RESERVED.</span>
-            <span>INR ₹ · DROP 001 CONCEPT PREVIEW</span>
+            <span>INR ₹ · STYLE BEYOND THE ORDINARY.</span>
         </div>
     </div>
 </footer>
@@ -419,6 +432,7 @@
 <script src="src/data/promos.js"></script>
 <script src="src/services/payment.js"></script>
 <script src="js/products.js"></script>
+<script src="js/components.js"></script>
 <script src="js/app.js"></script>
 <script type="module" src="js/account.js"></script>
 

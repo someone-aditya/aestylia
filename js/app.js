@@ -1901,11 +1901,13 @@
                     created_at_display: new Date().toLocaleString("en-IN")
                 };
 
-                if (method === "razorpay_pending" && paymentSvc && !paymentSvc.isRazorpayConfigured()) {
+                if (method === "razorpay_pending" && (!paymentSvc || !paymentSvc.isRazorpayConfigured())) {
                     if (checkoutNote) {
                         checkoutNote.hidden = false;
-                        checkoutNote.textContent = "Razorpay Key ID & backend endpoint are not configured yet. Your order reference (" + orderNum + ") has been recorded below for direct Studio confirmation.";
+                        checkoutNote.textContent = "Online card payment gateway is not configured yet. Real card details cannot be submitted here — please select Studio WhatsApp or Direct Email Order Request to confirm your order.";
                     }
+                    showToast("GATEWAY NOT CONFIGURED", "Choose Studio WhatsApp or Email confirmation.");
+                    return;
                 } else if (method === "razorpay_pending" && paymentSvc && paymentSvc.isRazorpayConfigured()) {
                     try {
                         await paymentSvc.launchRazorpayCheckout(orderPayload);

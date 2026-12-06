@@ -717,7 +717,12 @@ function wirePasswordToggles() {
             input.type = willShow ? 'text' : 'password';
             btn.setAttribute('aria-pressed', willShow ? 'true' : 'false');
             btn.setAttribute('aria-label', willShow ? 'Hide password' : 'Show password');
-            btn.textContent = willShow ? 'HIDE' : 'SHOW';
+            const labelNode = btn.querySelector('[data-pw-label]');
+            if (labelNode) {
+                labelNode.textContent = willShow ? 'HIDE' : 'SHOW';
+            } else {
+                btn.textContent = willShow ? 'HIDE' : 'SHOW';
+            }
         });
     });
 }
@@ -1348,7 +1353,7 @@ function initAccountDashboard() {
     const verifyBannerMsg = document.getElementById('acct-verify-msg');
     const signOutBtns = document.querySelectorAll('[data-signout-btn]');
 
-    const validTabs = ['overview', 'orders', 'wishlist', 'profile', 'addresses', 'security'];
+    const validTabs = ['overview', 'orders', 'wishlist', 'profile', 'addresses', 'settings', 'security'];
     const params = new URLSearchParams(window.location.search);
     let activeTab = validTabs.includes(params.get('tab')) ? params.get('tab') : 'overview';
 
@@ -2296,6 +2301,46 @@ function initAccountDashboard() {
         });
     }
 
+    const settingsForm = document.getElementById('acct-settings-form');
+    const settingsStatusEl = document.getElementById('acct-settings-status');
+    const settingsMarketingEl = document.getElementById('settings-marketing-optin');
+    if (settingsForm) {
+        settingsForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!currentUser) return;
+            setFormStatus(settingsStatusEl, '');
+            const marketingOptIn = Boolean(settingsMarketingEl && settingsMarketingEl.checked);
+            const saveBtn = document.getElementById('settings-save-btn');
+            setButtonLoading(saveBtn, true, 'SAVING...');
+            try {
+                if (db && currentUser.emailVerified) {
+                    const userPath = `users/${currentUser.uid}`;
+                    await ensureUserProfile(currentUser, { marketingOptIn });
+                    try {
+                        await updateDoc(doc(db, 'users', currentUser.uid), {
+                            marketing_opt_in: marketingOptIn,
+                            updated_at: serverTimestamp()
+                        });
+                        if (currentProfile) currentProfile.marketing_opt_in = marketingOptIn;
+                    } catch (fsErr) {
+                        handleFirestoreError(fsErr, OperationType.UPDATE, userPath);
+                    }
+                }
+                if (profMarketingInput) profMarketingInput.checked = marketingOptIn;
+                const bridge = getAppBridge();
+                if (bridge && typeof bridge.recordActivity === 'function') {
+                    bridge.recordActivity('Account preferences updated', marketingOptIn ? 'Release alerts opted in' : 'Release alerts opted out');
+                }
+                setFormStatus(settingsStatusEl, 'Account settings saved.', 'success');
+                showToast('SETTINGS SAVED', 'Preferences updated.');
+            } catch (err) {
+                setFormStatus(settingsStatusEl, mapAuthError(err), 'error');
+            } finally {
+                setButtonLoading(saveBtn, false);
+            }
+        });
+    }
+
     /* ----- Account Security Form (Password Change, Recovery, Delete) ----- */
     const changePwForm = document.getElementById('acct-password-form');
     const googlePwNote = document.getElementById('acct-google-security-note');
@@ -2492,6 +2537,20 @@ function initAccountDashboard() {
             if (profMarketingInput) profMarketingInput.checked = false;
         }
         if (profEmailInput) profEmailInput.value = user.email || '';
+
+        const settingsEmailEl = document.getElementById('settings-auth-email');
+        const settingsMethodEl = document.getElementById('settings-auth-method');
+        const settingsVerifyEl = document.getElementById('settings-verify-state');
+        const settingsMarketingEl = document.getElementById('settings-marketing-optin');
+        if (settingsEmailEl) settingsEmailEl.textContent = user.email || '—';
+        if (settingsMethodEl && ovProvider) settingsMethodEl.textContent = ovProvider.textContent;
+        if (settingsVerifyEl) settingsVerifyEl.textContent = isVerified ? 'Verified' : 'Pending email verification';
+        if (settingsMarketingEl) {
+            settingsMarketingEl.checked = Boolean(
+                (currentProfile && currentProfile.marketing_opt_in) ||
+                (profMarketingInput && profMarketingInput.checked)
+            );
+        }
 
         const bagCountEl = document.getElementById('ov-bag-count');
         const bag = getLocalBag();

@@ -127,7 +127,7 @@
 </aside>
 
 <main id="main-content">
-    <div id="account-dashboard">
+    <div id="account-dashboard" class="acct-dashboard-shell">
 
         <!-- Auth Gate While Verifying Session -->
         <section class="acct-gate" id="account-auth-gate" aria-live="polite">
@@ -170,30 +170,75 @@
                 </div>
             </div>
 
+            <div class="acct-topbar">
+                <div class="container acct-topbar-inner">
+                    <div class="acct-topbar-left">
+                        <button type="button" class="acct-topbar-btn acct-mobile-nav-toggle" id="acct-mobile-nav-toggle" aria-expanded="false" aria-controls="acct-sidebar">
+                            <span>☰</span>
+                            <span>MENU</span>
+                        </button>
+                        <span class="eyebrow" id="acct-active-crumb">OVERVIEW</span>
+                    </div>
+                    <div class="acct-topbar-right">
+                        <button type="button" class="acct-topbar-btn" id="acct-surface-toggle" aria-pressed="false">
+                            <span data-surface-label>OBSIDIAN STUDIO</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="acct-sidebar-backdrop" id="acct-sidebar-backdrop"></div>
+
             <section class="acct-main">
-                <div class="container acct-layout">
-                    <aside class="acct-sidebar" aria-label="Account sections">
+                <div class="container acct-layout acct-layout--collapsible" id="acct-layout">
+                    <aside class="acct-sidebar acct-sidebar--collapsible" id="acct-sidebar" aria-label="Account sections">
+                        <div class="acct-sidebar-head">
+                            <span class="eyebrow acct-sidebar-title">PORTAL MENU</span>
+                            <button type="button" class="acct-sidebar-collapse-btn" id="acct-sidebar-toggle" aria-expanded="true" aria-label="Collapse dashboard sidebar">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                            </button>
+                            <button type="button" class="acct-mobile-close" id="acct-mobile-nav-close" aria-label="Close dashboard menu">×</button>
+                        </div>
                         <div class="acct-nav-list" role="tablist" aria-label="Account dashboard views">
-                            <button type="button" class="acct-nav-btn is-active" role="tab" aria-selected="true" data-acct-tab="overview">
-                                <span>Overview</span><span aria-hidden="true">↗</span>
+                            <button type="button" class="acct-nav-btn is-active" role="tab" aria-selected="true" data-acct-tab="overview" title="Overview">
+                                <svg class="acct-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
+                                <span class="acct-nav-label">Overview</span>
+                                <span class="acct-nav-arrow" aria-hidden="true">↗</span>
                             </button>
-                            <button type="button" class="acct-nav-btn" role="tab" aria-selected="false" data-acct-tab="orders">
-                                <span>My Orders</span><span aria-hidden="true">↗</span>
+                            <button type="button" class="acct-nav-btn" role="tab" aria-selected="false" data-acct-tab="orders" title="My Orders">
+                                <svg class="acct-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+                                <span class="acct-nav-label">My Orders</span>
+                                <span class="acct-nav-arrow" aria-hidden="true">↗</span>
                             </button>
-                            <button type="button" class="acct-nav-btn" role="tab" aria-selected="false" data-acct-tab="wishlist">
-                                <span>Wishlist</span><span aria-hidden="true">↗</span>
+                            <button type="button" class="acct-nav-btn" role="tab" aria-selected="false" data-acct-tab="wishlist" title="Wishlist">
+                                <svg class="acct-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20.4s-7-4.5-9.2-8.7C1 8.3 2.8 4.5 6.8 4.5c2.1 0 3.9 1.1 5.2 2.8 1.3-1.7 3.1-2.8 5.2-2.8 4 0 5.8 3.8 4 7.2-2.2 4.2-9.2 8.7-9.2 8.7Z"/></svg>
+                                <span class="acct-nav-label">Wishlist</span>
+                                <span class="acct-nav-arrow" aria-hidden="true">↗</span>
                             </button>
-                            <button type="button" class="acct-nav-btn" role="tab" aria-selected="false" data-acct-tab="profile">
-                                <span>My Profile</span><span aria-hidden="true">↗</span>
+                            <button type="button" class="acct-nav-btn" role="tab" aria-selected="false" data-acct-tab="profile" title="My Profile">
+                                <svg class="acct-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                                <span class="acct-nav-label">My Profile</span>
+                                <span class="acct-nav-arrow" aria-hidden="true">↗</span>
                             </button>
-                            <button type="button" class="acct-nav-btn" role="tab" aria-selected="false" data-acct-tab="addresses">
-                                <span>Saved Addresses</span><span aria-hidden="true">↗</span>
+                            <button type="button" class="acct-nav-btn" role="tab" aria-selected="false" data-acct-tab="addresses" title="Saved Addresses">
+                                <svg class="acct-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                                <span class="acct-nav-label">Saved Addresses</span>
+                                <span class="acct-nav-arrow" aria-hidden="true">↗</span>
                             </button>
-                            <button type="button" class="acct-nav-btn" role="tab" aria-selected="false" data-acct-tab="security">
-                                <span>Security</span><span aria-hidden="true">↗</span>
+                            <button type="button" class="acct-nav-btn" role="tab" aria-selected="false" data-acct-tab="settings" title="Account Settings">
+                                <svg class="acct-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 .9-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5.9H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg>
+                                <span class="acct-nav-label">Account Settings</span>
+                                <span class="acct-nav-arrow" aria-hidden="true">↗</span>
                             </button>
-                            <button type="button" class="acct-nav-btn is-signout" data-signout-btn>
-                                <span>Sign Out</span><span aria-hidden="true">→</span>
+                            <button type="button" class="acct-nav-btn" role="tab" aria-selected="false" data-acct-tab="security" title="Security">
+                                <svg class="acct-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                                <span class="acct-nav-label">Security</span>
+                                <span class="acct-nav-arrow" aria-hidden="true">↗</span>
+                            </button>
+                            <button type="button" class="acct-nav-btn is-signout" data-signout-btn title="Sign Out">
+                                <svg class="acct-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+                                <span class="acct-nav-label">Sign Out</span>
+                                <span class="acct-nav-arrow" aria-hidden="true">→</span>
                             </button>
                         </div>
                     </aside>
@@ -448,7 +493,57 @@
                             <div class="acct-address-grid" id="acct-addresses-list"></div>
                         </section>
 
-                        <!-- 6. Security Panel -->
+                        <!-- 6. Account Settings Panel -->
+                        <section data-acct-panel="settings" hidden aria-label="Account settings">
+                            <div class="acct-panel-head">
+                                <div>
+                                    <p class="eyebrow">06 · PREFERENCES</p>
+                                    <h2>ACCOUNT SETTINGS</h2>
+                                </div>
+                            </div>
+
+                            <div class="acct-form-card">
+                                <h3>COMMUNICATION &amp; DROP ALERTS</h3>
+                                <div class="auth-status" id="acct-settings-status" role="status" aria-live="polite" hidden style="margin-bottom: 16px;"></div>
+                                <form class="auth-form" id="acct-settings-form" novalidate>
+                                    <label class="auth-checkbox-row" for="settings-marketing-optin">
+                                        <input type="checkbox" id="settings-marketing-optin">
+                                        <span>Notify me when future capsules (Drop 002) and editorial notes become available.</span>
+                                    </label>
+                                    <div class="acct-form-actions">
+                                        <button type="submit" class="btn btn-primary" id="settings-save-btn">SAVE SETTINGS</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="acct-form-card">
+                                <h3>STYLE STUDIO PROFILE</h3>
+                                <p id="settings-style-summary" style="font-size: 14px; color: var(--grey); line-height: 1.7; margin-bottom: 14px;">
+                                    No Style Studio silhouette profile saved on this browser yet.
+                                </p>
+                                <a href="style-studio.html" class="btn btn-outline-dark">OPEN STYLE STUDIO FINDER ↗</a>
+                            </div>
+
+                            <div class="acct-form-card">
+                                <h3>AUTHENTICATED ACCOUNT SUMMARY</h3>
+                                <dl class="acct-meta-strip" style="margin-top: 12px;">
+                                    <div>
+                                        <dt>ACCOUNT EMAIL</dt>
+                                        <dd id="settings-auth-email">—</dd>
+                                    </div>
+                                    <div>
+                                        <dt>SIGN-IN PROVIDER</dt>
+                                        <dd id="settings-auth-method">—</dd>
+                                    </div>
+                                    <div>
+                                        <dt>VERIFICATION</dt>
+                                        <dd id="settings-verify-state">—</dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </section>
+
+                        <!-- 7. Security Panel -->
                         <section data-acct-panel="security" hidden aria-label="Account security">
                             <div class="acct-panel-head">
                                 <div>
@@ -577,9 +672,13 @@
     </div>
 </div>
 
-<footer class="site-footer">
+<footer class="site-footer site-footer--signature dark-surface">
+    <div class="footer-beam-stage" aria-hidden="true">
+        <div class="footer-beam-shaft"></div>
+        <div class="footer-beam-pointer"></div>
+    </div>
     <div class="container">
-        <div class="footer-newsletter">
+        <div class="footer-newsletter footer-curtain-block">
             <div>
                 <p class="eyebrow">AESTYLIA DISPATCH</p>
                 <h2>BE PART OF THE <em>DIFFERENT.</em></h2>
@@ -591,7 +690,7 @@
                 <div class="newsletter-row">
                     <label for="newsletter-email-account" class="sr-only">Email address</label>
                     <input type="email" id="newsletter-email-account" name="email" placeholder="Enter your email address" autocomplete="email" required>
-                    <button type="submit" class="btn btn-primary">NOTIFY ME <span class="btn-arrow" aria-hidden="true">↗</span></button>
+                    <button type="submit" class="btn btn-primary" data-magnetic>NOTIFY ME <span class="btn-arrow" aria-hidden="true">↗</span></button>
                 </div>
                 <label class="newsletter-consent">
                     <input type="checkbox" name="consent" required>
@@ -601,15 +700,20 @@
             </form>
         </div>
 
-        <div class="footer-grid">
+        <div class="footer-grid footer-curtain-block">
             <div>
                 <a href="index.html" class="logo" aria-label="AESTYLIA Home">
-                    <img src="assets/logos/aestylia-logo-dark.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
+                    <img src="assets/logos/aestylia-logo-light.svg" alt="AESTYLIA®" class="logo-wordmark" width="154" height="20">
                 </a>
                 <p class="footer-brand-tagline">STYLE BEYOND THE ORDINARY.</p>
                 <p class="footer-brand-copy">
-                    Contemporary fashion and streetwear shaped around individuality, simplicity, and personal expression.
+                    Contemporary fashion and luxury streetwear shaped around individuality, simplicity, and personal expression.
                 </p>
+                <div class="footer-social-row" aria-label="Brand channels">
+                    <a href="lookbook.html" class="footer-social-pill" data-magnetic>LOOKBOOK ↗</a>
+                    <a href="journal.html" class="footer-social-pill" data-magnetic>JOURNAL ↗</a>
+                    <a href="contact.html" class="footer-social-pill" data-magnetic>STUDIO CARE ↗</a>
+                </div>
             </div>
 
             <div class="footer-col">
@@ -648,9 +752,13 @@
             </div>
         </div>
 
+        <div class="footer-giant-wordmark-wrap footer-curtain-block" aria-hidden="true">
+            <span class="footer-giant-wordmark">AESTYLIA</span>
+        </div>
+
         <div class="footer-bottom">
             <span>© 2026 AESTYLIA. ALL RIGHTS RESERVED.</span>
-            <span>INR ₹ · DROP 001 CONCEPT PREVIEW</span>
+            <span>INR ₹ · STYLE BEYOND THE ORDINARY.</span>
         </div>
     </div>
 </footer>
@@ -663,6 +771,7 @@
 <script src="src/data/promos.js"></script>
 <script src="src/services/payment.js"></script>
 <script src="js/products.js"></script>
+<script src="js/components.js"></script>
 <script src="js/app.js"></script>
 <script type="module" src="js/account.js"></script>
 
